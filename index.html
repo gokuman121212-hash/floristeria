@@ -5,109 +5,104 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="shortcut icon" href="favicon.svg">
-    <title>LisFlor | Boutique de Ramos y Arreglos</title>
+    <title>LisFlor | Catálogo de Flores y Arreglos</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="navbar">
-        <div class="container nav-content">
-            <a href="#" class="logo">
-                <span class="logo-mark" aria-hidden="true">
-                    <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
-                        <circle cx="18" cy="18" r="17" fill="#14532d"/>
-                        <path d="M18 8c-2.8 3.4-2.8 6.8 0 10 2.8-3.2 2.8-6.6 0-10zm0 10c-3.4-2.8-6.8-2.8-10 0 3.2 2.8 6.6 2.8 10 0zm0 0c-2.8 3.4-2.8 6.8 0 10 2.8-3.2 2.8-6.6 0-10zm0 0c3.4-2.8 6.8-2.8 10 0-3.2 2.8-6.6 2.8-10 0z" fill="#faf8f5"/>
-                        <circle cx="18" cy="18" r="2.3" fill="#f59e0b"/>
-                    </svg>
-                </span>
-                <span>Lis<em>Flor</em></span>
-            </a>
-            <nav class="nav-links">
-                <a href="#catalogo">CatÃ¡logo</a>
-                <a href="#beneficios">EnvÃ­os</a>
-            </nav>
-            <button id="cart-btn" class="cart-trigger" aria-label="Abrir carrito">
-                <span>Carrito</span>
-                <span id="cart-count" class="badge">0</span>
-            </button>
+    <div class="top-utility">
+        <div class="container utility-inner">
+            <span>Catálogo Oficial <strong>LisFlor</strong> · Arreglos y Ramos</span>
+            <span class="currency-pill">S/ PEN</span>
         </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#catalogo" class="brand-logo" aria-label="LisFlor Inicio">
+                <span class="brand-icon" id="header-logo-slot"></span>
+                <span class="brand-name">Lis<em>Flor</em></span>
+            </a>
+
+            <div class="header-search">
+                <input type="text" id="search-input" placeholder="Buscar rosas, girasoles, tulipanes, cajas...">
+            </div>
+
+            <div class="header-meta">
+                <span id="catalog-counter" class="catalog-badge">10 arreglos</span>
+            </div>
+        </div>
+
+        <nav class="category-bar" aria-label="Categorías del catálogo">
+            <div class="container category-bar-inner" id="category-filters">
+                <button class="cat-tab active" data-category="todos">Todo el Catálogo</button>
+                <button class="cat-tab" data-category="rosas">Rosas</button>
+                <button class="cat-tab" data-category="girasoles">Girasoles</button>
+                <button class="cat-tab" data-category="tulipanes">Tulipanes</button>
+                <button class="cat-tab" data-category="mixtos">Mixtos</button>
+                <button class="cat-tab" data-category="lujo">Cajas de Lujo</button>
+            </div>
+        </nav>
     </header>
 
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-text">
-                <span class="tag">LisFlor Boutique Â· ColecciÃ³n 2026</span>
-                <h1>Ramos diseÃ±ados para momentos inolvidables</h1>
-                <p>Creaciones florales con el sello de LisFlor, elaboradas con flores frescas del dÃ­a. Rosas, girasoles, tulipanes, ramos mixtos y cajas de lujo.</p>
-                <a href="#catalogo" class="btn-primary">Explorar Ramos</a>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80" alt="Ramo floral destacado de LisFlor">
+    <section class="store-banner">
+        <div class="banner-overlay">
+            <div class="container banner-content">
+                <span class="banner-tag">CATÁLOGO LISFLOR</span>
+                <h1>Ramos &amp; Arreglos Florales</h1>
+                <p>Explora nuestra selección de flores frescas, ramos de temporada y cajas de presentación categorizadas por estilo.</p>
+                <a href="#catalogo" class="banner-cta">Ver Catálogo</a>
             </div>
         </div>
     </section>
 
-    <main id="catalogo" class="container catalog-section">
-        <div class="catalog-header">
-            <h2>CatÃ¡logo LisFlor</h2>
-            <div class="controls">
-                <input type="text" id="search-input" placeholder="Buscar ramo o flor..." aria-label="Buscar ramo">
-                <div class="category-filters" id="category-filters">
-                    <button class="filter-btn active" data-category="todos">Todos</button>
-                    <button class="filter-btn" data-category="rosas">Rosas</button>
-                    <button class="filter-btn" data-category="girasoles">Girasoles</button>
-                    <button class="filter-btn" data-category="tulipanes">Tulipanes</button>
-                    <button class="filter-btn" data-category="mixtos">Mixtos</button>
-                    <button class="filter-btn" data-category="lujo">Cajas de Lujo</button>
-                </div>
+    <main id="catalogo" class="container catalog-main">
+        <div class="breadcrumb-bar">
+            <div class="breadcrumb-text">
+                <span>LisFlor</span> &rsaquo; <strong id="active-category-label">Todo el Catálogo</strong>
+            </div>
+            <div class="sort-box">
+                <label for="sort-select">Ordenar por:</label>
+                <select id="sort-select">
+                    <option value="featured">Destacados</option>
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                    <option value="name-asc">Nombre: A - Z</option>
+                </select>
             </div>
         </div>
+
         <div id="products-grid" class="products-grid"></div>
     </main>
 
-    <section id="beneficios" class="benefits">
-        <div class="container benefits-grid">
-            <div class="benefit-card">
-                <h3>Flores Frescas</h3>
-                <p>Seleccionadas cada maÃ±ana para garantizar mÃ¡xima duraciÃ³n y aroma natural.</p>
-            </div>
-            <div class="benefit-card">
-                <h3>Dedicatoria Incluida</h3>
-                <p>Cada ramo de LisFlor incluye una tarjeta impresa con tu mensaje especial.</p>
-            </div>
-            <div class="benefit-card">
-                <h3>Entrega Segura</h3>
-                <p>Transporte acondicionado para que cada arreglo llegue intacto a destino.</p>
+    <!-- Modal ligero de vista previa de catalogo (sin carrito de compra) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+    <div id="product-modal" class="product-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="close-modal" class="modal-close" aria-label="Cerrar detalle">&times;</button>
+        <div class="modal-body">
+            <img id="modal-img" src="" alt="">
+            <div class="modal-info">
+                <span id="modal-category" class="modal-cat"></span>
+                <h3 id="modal-title"></h3>
+                <p id="modal-price" class="modal-price"></p>
+                <p id="modal-desc" class="modal-desc"></p>
+                <div class="modal-note">Presentación de catálogo LisFlor · Sujeto a disponibilidad de temporada.</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 LisFlor Boutique. Todos los derechos reservados.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span id="footer-logo-slot"></span>
+                <strong>LisFlor</strong>
+            </div>
+            <p>Catálogo de referencia de arreglos florales · Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <div id="cart-overlay" class="overlay hidden"></div>
-    <aside id="cart-drawer" class="cart-drawer">
-        <div class="drawer-header">
-            <h3>Tu Pedido Â· LisFlor</h3>
-            <button id="close-cart" class="close-btn">&times;</button>
-        </div>
-        <div id="cart-items" class="cart-items"></div>
-        <div class="drawer-footer">
-            <div class="total-row">
-                <span>Total estimado</span>
-                <strong id="cart-total">S/ 0.00</strong>
-            </div>
-            <input type="text" id="dedication-input" class="dedication-input" placeholder="Mensaje para la tarjeta (opcional)">
-            <button id="checkout-btn" class="btn-primary full-width">Confirmar Pedido</button>
-        </div>
-    </aside>
-
-    <div id="toast" class="toast hidden">Producto agregado al carrito</div>
     <script src="app.js"></script>
 </body>
 </html>
