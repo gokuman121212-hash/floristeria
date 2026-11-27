@@ -23,7 +23,6 @@ body {
 .hidden { display: none !important; }
 .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
 
-/* Barra superior verde salvia */
 .announcement-bar {
     background-color: var(--olive);
     color: #f7f6f1;
@@ -44,7 +43,6 @@ body {
     font-size: 0.68rem;
 }
 
-/* Header editorial */
 .editorial-header {
     background-color: var(--bg-cream);
     border-bottom: 1px solid var(--border);
@@ -70,7 +68,6 @@ body {
     font-size: 0.74rem;
     font-weight: 500;
     letter-spacing: 0.08em;
-    transition: color 0.2s;
 }
 .nav-left a:hover, .nav-left a.active-link {
     color: var(--olive-dark);
@@ -95,7 +92,6 @@ body {
     font-size: 2.15rem;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: 0.01em;
 }
 .brand-sub {
     font-size: 0.55rem;
@@ -130,7 +126,6 @@ body {
     color: var(--ink);
 }
 
-/* Contenido principal */
 .shop-container {
     padding-top: 1.8rem;
     padding-bottom: 4rem;
@@ -175,7 +170,6 @@ body {
     align-items: start;
 }
 
-/* Sidebar de filtros */
 .sidebar {
     display: flex;
     flex-direction: column;
@@ -263,7 +257,6 @@ body {
     cursor: pointer;
 }
 
-/* Barra de conteo y orden */
 .toolbar-row {
     display: flex;
     justify-content: space-between;
@@ -288,7 +281,6 @@ body {
     cursor: pointer;
 }
 
-/* Grilla de arreglos (3 columnas escritorio, 2 columnas celular) */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -337,9 +329,7 @@ body {
     align-items: flex-start;
     gap: 0.5rem;
 }
-.card-info {
-    min-width: 0;
-}
+.card-info { min-width: 0; }
 .card-kicker {
     display: block;
     font-size: 0.64rem;
@@ -375,7 +365,6 @@ body {
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .plus-circle-btn:hover {
     background: var(--olive);
@@ -383,25 +372,19 @@ body {
     color: #fff;
 }
 
-/* Seccion Nosotros & Footer */
 .editorial-about {
     border-top: 1px solid var(--border);
     padding: 3rem 0;
     text-align: center;
 }
-.about-inner {
-    max-width: 640px;
-}
+.about-inner { max-width: 640px; }
 .about-inner h2 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.9rem;
     font-weight: 500;
     margin-bottom: 0.6rem;
 }
-.about-inner p {
-    font-size: 0.88rem;
-    color: var(--ink-muted);
-}
+.about-inner p { font-size: 0.88rem; color: var(--ink-muted); }
 
 .editorial-footer {
     border-top: 1px solid var(--border);
@@ -419,12 +402,8 @@ body {
     font-size: 1.25rem;
     font-weight: 600;
 }
-.footer-copy {
-    font-size: 0.76rem;
-    color: var(--ink-muted);
-}
+.footer-copy { font-size: 0.76rem; color: var(--ink-muted); }
 
-/* Modal detalle */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -513,7 +492,6 @@ body {
     .modal-photo-box { height: 290px; }
 }
 
-/* Vista movil: 2 columnas limpias y sidebar colapsable */
 @media (max-width: 860px) {
     .container { padding: 0 0.85rem; }
     .header-grid {
@@ -526,15 +504,9 @@ body {
         flex-wrap: wrap;
         gap: 0.9rem;
     }
-    .nav-right {
-        justify-content: center;
-    }
-    .search-pill {
-        max-width: 100%;
-    }
-    .mobile-filter-btn {
-        display: block;
-    }
+    .nav-right { justify-content: center; }
+    .search-pill { max-width: 100%; }
+    .mobile-filter-btn { display: block; }
     .shop-layout {
         grid-template-columns: 1fr;
         gap: 1rem;
@@ -546,9 +518,7 @@ body {
         border-radius: 14px;
         border: 1px solid var(--border);
     }
-    .sidebar.open {
-        display: flex;
-    }
+    .sidebar.open { display: flex; }
     .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 1rem 0.75rem !important;
