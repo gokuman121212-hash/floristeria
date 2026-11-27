@@ -537,6 +537,49 @@
             .card-title { font-size: 0.82rem; }
             .card-price { font-size: 0.8rem; }
         }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.95rem;
+            width: 100%;
+            padding: 0.72rem 1.15rem;
+            border-radius: 999px;
+            background-color: #2f5241;
+            color: #f7f6f1;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #233e31;
+            transform: translateY(-1px);
+        }
+        .wa-float {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 45;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #2f5241;
+            color: #f7f6f1;
+            text-decoration: none;
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .wa-float:hover {
+            background-color: #233e31;
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 <body>
@@ -688,9 +731,15 @@
                 <p id="modal-price" class="modal-price"></p>
                 <p id="modal-desc" class="modal-desc"></p>
                 <div id="modal-badge-today" class="modal-availability">Disponible para entrega hoy</div>
+                <a id="modal-whatsapp-link" href="https://wa.me/51947307819" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                    Consultar este arreglo por WhatsApp
+                </a>
             </div>
         </div>
     </div>
+    <a href="https://wa.me/51947307819?text=Hola%20LisFlor%2C%20quisiera%20consultar%20sobre%20sus%20arreglos%20florales." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Consultar por WhatsApp">
+        <span>WhatsApp LisFlor</span>
+    </a>
 
     <script>
         function applyEditorialFavicon() {
@@ -828,6 +877,20 @@
             syncResponsiveColumns();
         }
 
+                const WHATSAPP_PHONE = "51947307819";
+
+        function updateModalWhatsapp(item, categoryLabel) {
+            const waLink = document.getElementById("modal-whatsapp-link");
+            if (!waLink) return;
+            const msg = [
+                "Hola LisFlor, quisiera consultar por este arreglo del cat\u00e1logo:",
+                "- Arreglo: " + item.name,
+                "- Categor\u00eda: " + categoryLabel,
+                "- Precio de referencia: S/ " + item.price.toFixed(2)
+            ].join("\n");
+            waLink.href = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(msg);
+        }
+
         function openDetail(id) {
             const item = CATALOG.find(p => p.id === id);
             if (!item) return;
@@ -840,6 +903,7 @@
 
             const availBadge = document.getElementById("modal-badge-today");
             availBadge.textContent = item.today ? "Disponible para entrega hoy" : "Pedido bajo reserva (24 h)";
+            updateModalWhatsapp(item, CATEGORY_NAMES[item.category] || item.category);
 
             modalBackdrop.classList.remove("hidden");
             productModal.classList.remove("hidden");
