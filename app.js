@@ -1,13 +1,13 @@
-const LOGO_SVG_MARK = `<svg viewBox="0 0 64 64" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="32" cy="32" r="30" fill="#881337"/>
-  <circle cx="32" cy="32" r="26.5" stroke="#fda4af" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M32 15C22.5 15 16 21.8 16 30.5C16 40.5 25.5 47.5 32 49C38.5 47.5 48 40.5 48 30.5C48 21.8 41.5 15 32 15Z" fill="#ffe4e6"/>
-  <path d="M32 19.5C25.5 19.5 21 24.2 21 30.2C21 37.2 27.5 42.2 32 43.5C36.5 42.2 43 37.2 43 30.2C43 24.2 38.5 19.5 32 19.5Z" fill="#fda4af"/>
-  <path d="M27.5 29.5C27.5 26.2 30 24 32.8 24C35.2 24 37 25.8 37 28.2C37 31.5 33.8 34.5 29.5 35.5C28.2 34 27.5 31.8 27.5 29.5Z" fill="#be123c"/>
-  <path d="M31.2 27.5C32.8 27.5 34 28.7 34 30.3C34 32 32.3 33.5 30.2 34" stroke="#fff1f2" stroke-width="1.8" stroke-linecap="round"/>
+const ELEGANT_LOGO_SVG = `<svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="30" fill="#5c6652"/>
+  <circle cx="32" cy="32" r="26" stroke="#f5f3ec" stroke-opacity="0.35" stroke-width="1"/>
+  <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="2" fill="none"/>
+  <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <circle cx="32" cy="29" r="2.4" fill="#d9c8a9"/>
 </svg>`;
 
-function renderRoseFavicon() {
+function applyEditorialFavicon() {
     try {
         const canvas = document.createElement("canvas");
         canvas.width = 64;
@@ -17,22 +17,20 @@ function renderRoseFavicon() {
 
         ctx.beginPath();
         ctx.arc(32, 32, 30, 0, Math.PI * 2);
-        ctx.fillStyle = "#881337";
+        ctx.fillStyle = "#5c6652";
         ctx.fill();
 
+        ctx.strokeStyle = "#f5f3ec";
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.ellipse(32, 32, 15, 16.5, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffe4e6";
-        ctx.fill();
+        ctx.moveTo(32, 16);
+        ctx.quadraticCurveTo(21, 27, 32, 47);
+        ctx.quadraticCurveTo(43, 27, 32, 16);
+        ctx.stroke();
 
         ctx.beginPath();
-        ctx.ellipse(32, 32.5, 10.5, 12, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#fda4af";
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(32.5, 30, 5.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#be123c";
+        ctx.arc(32, 29, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#d9c8a9";
         ctx.fill();
 
         let link = document.querySelector("link[rel~='icon']");
@@ -47,98 +45,101 @@ function renderRoseFavicon() {
 }
 
 const CATALOG = [
-    { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, desc: "Rosas rojas de tallo largo con envoltura elegante y follaje fresco.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
-    { id: 2, name: "Atardecer de Girasoles", category: "girasoles", price: 95.00, desc: "Girasoles frescos acompañados de hojas de eucalipto aromático.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
-    { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, desc: "Tulipanes en tonos suaves con acabado de cinta satinada.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
-    { id: 4, name: "Jardín Silvestre Mixto", category: "mixtos", price: 115.00, desc: "Combinación variada de flores de temporada y follaje verde.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
-    { id: 5, name: "Box Noir Rosas & Bombones", category: "lujo", price: 190.00, desc: "Caja cilíndrica con rosas seleccionadas y detalle dulce.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
-    { id: 6, name: "Dulzura Rosada", category: "rosas", price: 120.00, desc: "Rosas rosadas de botón grande con presentación delicada.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
-    { id: 7, name: "Sol Radiante & Flores Blancas", category: "girasoles", price: 110.00, desc: "Girasoles luminosos combinados con flores blancas y verde.", img: "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80" },
-    { id: 8, name: "Tulipanes Bicolores", category: "tulipanes", price: 155.00, desc: "Ramo estilizado de tulipanes amarillos y blancos.", img: "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80" },
-    { id: 9, name: "Armonía Botánica", category: "mixtos", price: 130.00, desc: "Flores en tonos pastel y follaje decorativo de estación.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
-    { id: 10, name: "Cofre Real de Rosas Blancas", category: "lujo", price: 210.00, desc: "Presentación en caja de terciopelo con rosas blancas selectas.", img: "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80" }
+    { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, today: true, desc: "Rosas rojas de tallo largo envueltas en papel botánico mate con cinta natural.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
+    { id: 2, name: "Base Jardín Mix Amarillos", category: "girasoles", price: 125.00, today: true, desc: "Girasoles seleccionados y flores amarillas de estación en presentación orgánica.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
+    { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, today: false, desc: "Tulipanes holandeses en tonos pastel con acabado artesanal.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
+    { id: 4, name: "Base Jardín Mix Rosados", category: "mixtos", price: 135.00, today: true, desc: "Composición armónica de rosas spray, astromelias y follaje fresco.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
+    { id: 5, name: "Box Noir Rosas & Bombones", category: "lujo", price: 195.00, today: true, desc: "Caja cilíndrica rígida con rosas seleccionadas y detalle gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
+    { id: 6, name: "Bouquet de Novia Marfil", category: "novia", price: 220.00, today: false, desc: "Bouquet delicado en tonos blanco marfil y verde eucalipto para ceremonia.", img: "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80" },
+    { id: 7, name: "Dulzura Rosada", category: "rosas", price: 120.00, today: true, desc: "18 rosas rosadas de botón grande con presentación minimalista.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
+    { id: 8, name: "Sol Radiante & Eucalipto", category: "girasoles", price: 110.00, today: true, desc: "Girasoles luminosos rodeados de flores blancas silvestres.", img: "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80" },
+    { id: 9, name: "Tulipanes Bicolores", category: "tulipanes", price: 155.00, today: false, desc: "Ramo estilizado de tulipanes amarillos y blancos de corte fresco.", img: "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80" },
+    { id: 10, name: "Armonía Botánica Pastel", category: "mixtos", price: 140.00, today: true, desc: "Peonías de temporada, claveles suaves y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
+    { id: 11, name: "Cofre Terciopelo Blanco", category: "lujo", price: 210.00, today: true, desc: "Caja de presentación de lujo con 24 rosas blancas seleccionadas.", img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" },
+    { id: 12, name: "Bouquet Novia Silvestre", category: "novia", price: 205.00, today: false, desc: "Ramo nupcial orgánico con rosas jardín y lazo de lino natural.", img: "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80" }
 ];
 
-const CATEGORY_LABELS = {
-    todos: "Todo el Catálogo",
-    rosas: "Rosas",
+const CATEGORY_NAMES = {
+    rosas: "Rosas Clásicas",
     girasoles: "Girasoles",
     tulipanes: "Tulipanes",
-    mixtos: "Mixtos",
-    lujo: "Cajas de Lujo"
+    mixtos: "Jardín & Mixtos",
+    lujo: "Boxes & Cajas de Lujo",
+    novia: "Bouquet de Novia"
 };
 
-let activeCategory = "todos";
+let selectedCategories = new Set();
+let onlyToday = false;
 let searchTerm = "";
 let sortMode = "featured";
 
 const grid = document.getElementById("products-grid");
-const tabs = document.querySelectorAll(".cat-tab");
+const resultsCount = document.getElementById("results-count");
 const searchInput = document.getElementById("search-input");
 const sortSelect = document.getElementById("sort-select");
-const counterBadge = document.getElementById("catalog-counter");
-const activeCatLabel = document.getElementById("active-category-label");
+const todayToggle = document.getElementById("today-only-toggle");
+const categoryCheckboxes = document.querySelectorAll("#category-checkboxes input[type='checkbox']");
+const clearFiltersBtn = document.getElementById("clear-filters-btn");
+const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+const filtersSidebar = document.getElementById("filters-sidebar");
 
 const modalBackdrop = document.getElementById("modal-backdrop");
 const productModal = document.getElementById("product-modal");
 const closeModalBtn = document.getElementById("close-modal");
 
-function applyMobileColumns() {
+function syncResponsiveColumns() {
     if (!grid) return;
-    if (window.innerWidth <= 768) {
+    if (window.innerWidth <= 860) {
         grid.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))", "important");
-        grid.style.setProperty("gap", "0.75rem", "important");
+        grid.style.setProperty("gap", "1rem 0.75rem", "important");
     } else {
-        grid.style.setProperty("grid-template-columns", "repeat(4, minmax(0, 1fr))", "important");
-        grid.style.setProperty("gap", "1.35rem", "important");
+        grid.style.setProperty("grid-template-columns", "repeat(3, minmax(0, 1fr))", "important");
+        grid.style.setProperty("gap", "1.5rem 1.25rem", "important");
     }
-}
-
-function getFilteredCatalog() {
-    const list = CATALOG.filter(item => {
-        const okCat = activeCategory === "todos" || item.category === activeCategory;
-        const okSearch = !searchTerm ||
-            item.name.toLowerCase().includes(searchTerm) ||
-            item.desc.toLowerCase().includes(searchTerm) ||
-            item.category.toLowerCase().includes(searchTerm);
-        return okCat && okSearch;
-    });
-
-    if (sortMode === "price-asc") return [...list].sort((a, b) => a.price - b.price);
-    if (sortMode === "price-desc") return [...list].sort((a, b) => b.price - a.price);
-    if (sortMode === "name-asc") return [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
-    return list;
 }
 
 function renderCatalog() {
-    const items = getFilteredCatalog();
-    activeCatLabel.textContent = CATEGORY_LABELS[activeCategory] || "Catálogo";
-    counterBadge.textContent = `${items.length} ${items.length === 1 ? "arreglo" : "arreglos"}`;
+    let list = CATALOG.filter(item => {
+        const matchCat = selectedCategories.size === 0 || selectedCategories.has(item.category);
+        const matchToday = !onlyToday || item.today;
+        const matchSearch = !searchTerm ||
+            item.name.toLowerCase().includes(searchTerm) ||
+            item.desc.toLowerCase().includes(searchTerm) ||
+            (CATEGORY_NAMES[item.category] || "").toLowerCase().includes(searchTerm);
+        return matchCat && matchToday && matchSearch;
+    });
 
-    if (items.length === 0) {
-        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 0; color: #6b7280;">No se encontraron arreglos para tu búsqueda.</p>`;
-        applyMobileColumns();
+    if (sortMode === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (sortMode === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (sortMode === "name-asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+    resultsCount.textContent = `Mostrando ${list.length} de ${CATALOG.length} resultados`;
+    clearFiltersBtn.classList.toggle("hidden", selectedCategories.size === 0 && !onlyToday && !searchTerm);
+
+    if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 3rem 0; color: #6e6d68;">No hay arreglos que coincidan con los filtros seleccionados.</p>`;
+        syncResponsiveColumns();
         return;
     }
 
-    grid.innerHTML = items.map(item => `
+    grid.innerHTML = list.map(item => `
         <article class="product-card">
-            <div class="product-img-wrap" onclick="openDetail(${item.id})">
-                <span class="cat-pill">${CATEGORY_LABELS[item.category] || item.category}</span>
+            <div class="card-media" onclick="openDetail(${item.id})">
+                ${item.today ? `<span class="today-tag">ENVÍO HOY</span>` : ""}
                 <img src="${item.img}" alt="${item.name}" loading="lazy">
             </div>
-            <div class="product-body">
-                <h3 class="product-title">${item.name}</h3>
-                <p class="product-desc">${item.desc}</p>
-                <div class="product-footer">
-                    <span class="product-price">S/ ${item.price.toFixed(2)}</span>
-                    <button class="detail-btn" type="button" onclick="openDetail(${item.id})">Ver detalle</button>
+            <div class="card-meta-row">
+                <div class="card-info">
+                    <span class="card-kicker">${CATEGORY_NAMES[item.category] || item.category}</span>
+                    <h3 class="card-title">${item.name}</h3>
+                    <p class="card-price">S/${item.price.toFixed(2)}</p>
                 </div>
+                <button type="button" class="plus-circle-btn" aria-label="Ver ${item.name}" onclick="openDetail(${item.id})">+</button>
             </div>
         </article>
     `).join("");
 
-    applyMobileColumns();
+    syncResponsiveColumns();
 }
 
 function openDetail(id) {
@@ -146,10 +147,13 @@ function openDetail(id) {
     if (!item) return;
     document.getElementById("modal-img").src = item.img;
     document.getElementById("modal-img").alt = item.name;
-    document.getElementById("modal-category").textContent = CATEGORY_LABELS[item.category] || item.category;
+    document.getElementById("modal-category").textContent = CATEGORY_NAMES[item.category] || item.category;
     document.getElementById("modal-title").textContent = item.name;
-    document.getElementById("modal-price").textContent = `S/ ${item.price.toFixed(2)}`;
+    document.getElementById("modal-price").textContent = `S/${item.price.toFixed(2)}`;
     document.getElementById("modal-desc").textContent = item.desc;
+
+    const availBadge = document.getElementById("modal-badge-today");
+    availBadge.textContent = item.today ? "Disponible para entrega hoy" : "Pedido bajo reserva (24 h)";
 
     modalBackdrop.classList.remove("hidden");
     productModal.classList.remove("hidden");
@@ -160,13 +164,17 @@ function closeDetail() {
     productModal.classList.add("hidden");
 }
 
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeCategory = tab.dataset.category;
+categoryCheckboxes.forEach(cb => {
+    cb.addEventListener("change", () => {
+        if (cb.checked) selectedCategories.add(cb.value);
+        else selectedCategories.delete(cb.value);
         renderCatalog();
     });
+});
+
+todayToggle.addEventListener("change", () => {
+    onlyToday = todayToggle.checked;
+    renderCatalog();
 });
 
 searchInput.addEventListener("input", (e) => {
@@ -179,11 +187,43 @@ sortSelect.addEventListener("change", (e) => {
     renderCatalog();
 });
 
+clearFiltersBtn.addEventListener("click", () => {
+    selectedCategories.clear();
+    categoryCheckboxes.forEach(cb => cb.checked = false);
+    onlyToday = false;
+    todayToggle.checked = false;
+    searchTerm = "";
+    searchInput.value = "";
+    renderCatalog();
+});
+
+document.querySelectorAll("[data-quick-cat]").forEach(link => {
+    link.addEventListener("click", () => {
+        const cat = link.dataset.quickCat;
+        selectedCategories.clear();
+        selectedCategories.add(cat);
+        categoryCheckboxes.forEach(cb => cb.checked = (cb.value === cat));
+        renderCatalog();
+    });
+});
+
+document.querySelectorAll("[data-quick-today]").forEach(link => {
+    link.addEventListener("click", () => {
+        onlyToday = true;
+        todayToggle.checked = true;
+        renderCatalog();
+    });
+});
+
+mobileFilterToggle.addEventListener("click", () => {
+    filtersSidebar.classList.toggle("open");
+});
+
 closeModalBtn.addEventListener("click", closeDetail);
 modalBackdrop.addEventListener("click", closeDetail);
-window.addEventListener("resize", applyMobileColumns);
+window.addEventListener("resize", syncResponsiveColumns);
 
-document.getElementById("header-logo-slot").innerHTML = LOGO_SVG_MARK;
-document.getElementById("footer-logo-slot").innerHTML = LOGO_SVG_MARK;
-renderRoseFavicon();
+document.getElementById("header-logo-slot").innerHTML = ELEGANT_LOGO_SVG;
+document.getElementById("footer-logo-slot").innerHTML = ELEGANT_LOGO_SVG;
+applyEditorialFavicon();
 renderCatalog();
