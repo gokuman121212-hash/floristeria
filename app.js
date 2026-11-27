@@ -1,4 +1,4 @@
-﻿const PRODUCTS = [
+const PRODUCTS = [
     { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, desc: "Rosas rojas ecuatorianas de tallo largo envueltas en papel coreano mate.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
     { id: 2, name: "Atardecer de Girasoles", category: "girasoles", price: 95.00, desc: "10 girasoles frescos acompañados de follaje de eucalipto aromático.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
     { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, desc: "15 tulipanes holandeses en tonos pastel con lazo de seda natural.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
@@ -149,3 +149,18 @@ checkoutBtn.addEventListener("click", () => {
 
 renderProducts();
 saveAndRenderCart();
+
+function syncGridColumns() {
+    const gridEl = document.getElementById("products-grid");
+    if (!gridEl) return;
+    if (window.innerWidth <= 768) {
+        gridEl.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))", "important");
+        gridEl.style.setProperty("gap", "0.75rem", "important");
+    } else {
+        gridEl.style.removeProperty("grid-template-columns");
+        gridEl.style.removeProperty("gap");
+    }
+}
+window.addEventListener("resize", syncGridColumns);
+window.addEventListener("DOMContentLoaded", syncGridColumns);
+setTimeout(syncGridColumns, 150);
