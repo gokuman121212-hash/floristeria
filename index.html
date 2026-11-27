@@ -3,13 +3,541 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="shortcut icon" href="favicon.svg">
     <title>LisFlor | Florer&iacute;a &amp; Cat&aacute;logo Bot&aacute;nico</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #f5f3ec;
+            --bg-card: #e5eadb;
+            --surface: #ffffff;
+            --olive: #68735d;
+            --olive-dark: #4f5846;
+            --ink: #2b2b28;
+            --ink-muted: #6e6d68;
+            --border: #dfdcd2;
+            --radius-card: 18px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink);
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        .hidden { display: none !important; }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+
+        .announcement-bar {
+            background-color: var(--olive);
+            color: #f7f6f1;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            padding: 0.5rem 0;
+        }
+        .announcement-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .city-badge {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 0.15rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            white-space: nowrap;
+        }
+
+        .editorial-header {
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .header-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 0;
+        }
+        .nav-left {
+            display: flex;
+            gap: 1.35rem;
+            align-items: center;
+        }
+        .nav-left a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+        }
+        .nav-left a:hover, .nav-left a.active-link {
+            color: var(--olive-dark);
+            font-weight: 600;
+        }
+
+        .center-brand {
+            text-decoration: none;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .brand-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .brand-wordmark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.15rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .brand-sub {
+            font-size: 0.55rem;
+            letter-spacing: 0.34em;
+            color: var(--ink-muted);
+            margin-top: 0.22rem;
+        }
+
+        .nav-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .search-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 1px solid #cfcbbd;
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 999px;
+            padding: 0.42rem 0.85rem;
+            width: 100%;
+            max-width: 230px;
+            color: var(--ink-muted);
+        }
+        .search-pill input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--ink);
+        }
+
+        .shop-container {
+            padding-top: 1.8rem;
+            padding-bottom: 4rem;
+        }
+        .breadcrumb {
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.65rem;
+        }
+        .breadcrumb span {
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .page-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            margin-bottom: 1.8rem;
+        }
+
+        .mobile-filter-btn {
+            display: none;
+            width: 100%;
+            padding: 0.65rem 1rem;
+            margin-bottom: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 2.2rem;
+            align-items: start;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+        .filter-group {
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--ink);
+            cursor: pointer;
+            user-select: none;
+        }
+        .switch-input { display: none; }
+        .switch-slider {
+            width: 36px;
+            height: 20px;
+            background: #d6d3c9;
+            border-radius: 999px;
+            position: relative;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+        .switch-slider::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+        .switch-input:checked + .switch-slider {
+            background: var(--olive);
+        }
+        .switch-input:checked + .switch-slider::after {
+            transform: translateX(16px);
+        }
+
+        .filter-title {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+            margin-bottom: 0.85rem;
+        }
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-muted);
+            cursor: pointer;
+        }
+        .check-item input[type="checkbox"] {
+            accent-color: var(--olive);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        .check-item input:checked + span {
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .clear-link {
+            margin-top: 0.9rem;
+            background: none;
+            border: none;
+            color: var(--olive-dark);
+            font-size: 0.75rem;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .toolbar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+        }
+        .results-text {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+        .editorial-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #cfcbbd;
+            border-radius: 999px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.78rem;
+            color: var(--ink);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem 1.25rem;
+        }
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .card-media {
+            position: relative;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-card);
+            aspect-ratio: 4 / 4.4;
+            overflow: hidden;
+            cursor: pointer;
+            margin-bottom: 0.7rem;
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+        .product-card:hover .card-media img {
+            transform: scale(1.04);
+        }
+        .today-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(245, 243, 236, 0.92);
+            color: var(--olive-dark);
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .card-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .card-info { min-width: 0; }
+        .card-kicker {
+            display: block;
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.15rem;
+        }
+        .card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+        }
+        .card-price {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+        .plus-circle-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #cfcbbd;
+            background: transparent;
+            color: var(--ink);
+            font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .plus-circle-btn:hover {
+            background: var(--olive);
+            border-color: var(--olive);
+            color: #fff;
+        }
+
+        .editorial-about {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .about-inner { max-width: 640px; }
+        .about-inner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+        .about-inner p { font-size: 0.88rem; color: var(--ink-muted); }
+
+        .editorial-footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .footer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .footer-copy { font-size: 0.76rem; color: var(--ink-muted); }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(43, 43, 40, 0.5);
+            z-index: 60;
+        }
+        .product-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% - 2rem);
+            max-width: 680px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.35rem;
+            z-index: 70;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #cfcbbd;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            align-items: center;
+        }
+        .modal-photo-box {
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bg-card);
+            height: 250px;
+        }
+        .modal-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .modal-kicker {
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--olive-dark);
+            font-weight: 600;
+        }
+        .modal-details h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            margin: 0.25rem 0;
+        }
+        .modal-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+        .modal-desc {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.9rem;
+        }
+        .modal-availability {
+            display: inline-block;
+            font-size: 0.74rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: var(--bg-card);
+            color: var(--olive-dark);
+            font-weight: 500;
+        }
+
+        @media (min-width: 640px) {
+            .modal-grid { grid-template-columns: 1fr 1.1fr; }
+            .modal-photo-box { height: 290px; }
+        }
+
+        @media (max-width: 860px) {
+            .container { padding: 0 0.85rem; }
+            .header-grid {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+                text-align: center;
+            }
+            .nav-left {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.9rem;
+            }
+            .nav-right { justify-content: center; }
+            .search-pill { max-width: 100%; }
+            .mobile-filter-btn { display: block; }
+            .shop-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .sidebar {
+                display: none;
+                background: var(--surface);
+                padding: 1rem;
+                border-radius: 14px;
+                border: 1px solid var(--border);
+            }
+            .sidebar.open { display: flex; }
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 1rem 0.75rem !important;
+            }
+            .card-title { font-size: 0.82rem; }
+            .card-price { font-size: 0.8rem; }
+        }
+    </style>
 </head>
 <body>
     <div class="announcement-bar">
@@ -30,7 +558,16 @@
 
             <a href="#catalogo" class="center-brand" aria-label="LisFlor Inicio">
                 <div class="brand-top">
-                    <span id="header-logo-slot"></span>
+                    <span id="header-logo-slot">
+                        <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="30" fill="#5c6652"/>
+                            <circle cx="32" cy="32" r="26" stroke="#f5f3ec" stroke-opacity="0.35" stroke-width="1"/>
+                            <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="2" fill="none"/>
+                            <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                            <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                            <circle cx="32" cy="29" r="2.4" fill="#d9c8a9"/>
+                        </svg>
+                    </span>
                     <span class="brand-wordmark">LisFlor</span>
                 </div>
                 <span class="brand-sub">F L O R E R &Iacute; A</span>
@@ -123,7 +660,16 @@
 
     <footer class="editorial-footer">
         <div class="container footer-inner">
-            <span id="footer-logo-slot"></span>
+            <span id="footer-logo-slot">
+                <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="#5c6652"/>
+                    <circle cx="32" cy="32" r="26" stroke="#f5f3ec" stroke-opacity="0.35" stroke-width="1"/>
+                    <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="2" fill="none"/>
+                    <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <circle cx="32" cy="29" r="2.4" fill="#d9c8a9"/>
+                </svg>
+            </span>
             <p class="footer-title">LisFlor &middot; Florer&iacute;a</p>
             <p class="footer-copy">Cat&aacute;logo digital de referencia &middot; Todos los derechos reservados.</p>
         </div>
@@ -146,6 +692,225 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script>
+        function applyEditorialFavicon() {
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = 64;
+                canvas.height = 64;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return;
+
+                ctx.beginPath();
+                ctx.arc(32, 32, 30, 0, Math.PI * 2);
+                ctx.fillStyle = "#5c6652";
+                ctx.fill();
+
+                ctx.strokeStyle = "#f5f3ec";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(32, 16);
+                ctx.quadraticCurveTo(21, 27, 32, 47);
+                ctx.quadraticCurveTo(43, 27, 32, 16);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(32, 29, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = "#d9c8a9";
+                ctx.fill();
+
+                let link = document.querySelector("link[rel~='icon']");
+                if (!link) {
+                    link = document.createElement("link");
+                    link.rel = "icon";
+                    document.head.appendChild(link);
+                }
+                link.type = "image/png";
+                link.href = canvas.toDataURL("image/png");
+            } catch (_) {}
+        }
+
+        const CATALOG = [
+            { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, today: true, desc: "Rosas rojas de tallo largo envueltas en papel bot\u00e1nico mate con cinta natural.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
+            { id: 2, name: "Base Jard\u00edn Mix Amarillos", category: "girasoles", price: 125.00, today: true, desc: "Girasoles seleccionados y flores amarillas de estaci\u00f3n en presentaci\u00f3n org\u00e1nica.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
+            { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, today: false, desc: "Tulipanes holandeses en tonos pastel con acabado artesanal.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
+            { id: 4, name: "Base Jard\u00edn Mix Rosados", category: "mixtos", price: 135.00, today: true, desc: "Composici\u00f3n arm\u00f3nica de rosas spray, astromelias y follaje fresco.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
+            { id: 5, name: "Box Noir Rosas & Bombones", category: "lujo", price: 195.00, today: true, desc: "Caja cil\u00edndrica r\u00edgida con rosas seleccionadas y detalle gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
+            { id: 6, name: "Bouquet de Novia Marfil", category: "novia", price: 220.00, today: false, desc: "Bouquet delicado en tonos blanco marfil y verde eucalipto para ceremonia.", img: "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80" },
+            { id: 7, name: "Dulzura Rosada", category: "rosas", price: 120.00, today: true, desc: "18 rosas rosadas de bot\u00f3n grande con presentaci\u00f3n minimalista.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
+            { id: 8, name: "Sol Radiante & Eucalipto", category: "girasoles", price: 110.00, today: true, desc: "Girasoles luminosos rodeados de flores blancas silvestres.", img: "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80" },
+            { id: 9, name: "Tulipanes Bicolores", category: "tulipanes", price: 155.00, today: false, desc: "Ramo estilizado de tulipanes amarillos y blancos de corte fresco.", img: "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80" },
+            { id: 10, name: "Armon\u00eda Bot\u00e1nica Pastel", category: "mixtos", price: 140.00, today: true, desc: "Peon\u00edas de temporada, claveles suaves y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
+            { id: 11, name: "Cofre Terciopelo Blanco", category: "lujo", price: 210.00, today: true, desc: "Caja de presentaci\u00f3n de lujo con 24 rosas blancas seleccionadas.", img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" },
+            { id: 12, name: "Bouquet Novia Silvestre", category: "novia", price: 205.00, today: false, desc: "Ramo nupcial org\u00e1nico con rosas jard\u00edn y lazo de lino natural.", img: "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80" }
+        ];
+
+        const CATEGORY_NAMES = {
+            rosas: "Rosas Cl\u00e1sicas",
+            girasoles: "Girasoles",
+            tulipanes: "Tulipanes",
+            mixtos: "Jard\u00edn & Mixtos",
+            lujo: "Boxes & Cajas de Lujo",
+            novia: "Bouquet de Novia"
+        };
+
+        let selectedCategories = new Set();
+        let onlyToday = false;
+        let searchTerm = "";
+        let sortMode = "featured";
+
+        const grid = document.getElementById("products-grid");
+        const resultsCount = document.getElementById("results-count");
+        const searchInput = document.getElementById("search-input");
+        const sortSelect = document.getElementById("sort-select");
+        const todayToggle = document.getElementById("today-only-toggle");
+        const categoryCheckboxes = document.querySelectorAll("#category-checkboxes input[type='checkbox']");
+        const clearFiltersBtn = document.getElementById("clear-filters-btn");
+        const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+        const filtersSidebar = document.getElementById("filters-sidebar");
+
+        const modalBackdrop = document.getElementById("modal-backdrop");
+        const productModal = document.getElementById("product-modal");
+        const closeModalBtn = document.getElementById("close-modal");
+
+        function syncResponsiveColumns() {
+            if (!grid) return;
+            if (window.innerWidth <= 860) {
+                grid.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))", "important");
+                grid.style.setProperty("gap", "1rem 0.75rem", "important");
+            } else {
+                grid.style.setProperty("grid-template-columns", "repeat(3, minmax(0, 1fr))", "important");
+                grid.style.setProperty("gap", "1.5rem 1.25rem", "important");
+            }
+        }
+
+        function renderCatalog() {
+            let list = CATALOG.filter(item => {
+                const matchCat = selectedCategories.size === 0 || selectedCategories.has(item.category);
+                const matchToday = !onlyToday || item.today;
+                const matchSearch = !searchTerm ||
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.desc.toLowerCase().includes(searchTerm) ||
+                    (CATEGORY_NAMES[item.category] || "").toLowerCase().includes(searchTerm);
+                return matchCat && matchToday && matchSearch;
+            });
+
+            if (sortMode === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+            if (sortMode === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+            if (sortMode === "name-asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+            resultsCount.textContent = `Mostrando ${list.length} de ${CATALOG.length} resultados`;
+            clearFiltersBtn.classList.toggle("hidden", selectedCategories.size === 0 && !onlyToday && !searchTerm);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 3rem 0; color: #6e6d68;">No hay arreglos que coincidan con los filtros seleccionados.</p>`;
+                syncResponsiveColumns();
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <article class="product-card">
+                    <div class="card-media" onclick="openDetail(${item.id})">
+                        ${item.today ? `<span class="today-tag">ENV\u00cdO HOY</span>` : ""}
+                        <img src="${item.img}" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-info">
+                            <span class="card-kicker">${CATEGORY_NAMES[item.category] || item.category}</span>
+                            <h3 class="card-title">${item.name}</h3>
+                            <p class="card-price">S/${item.price.toFixed(2)}</p>
+                        </div>
+                        <button type="button" class="plus-circle-btn" aria-label="Ver ${item.name}" onclick="openDetail(${item.id})">+</button>
+                    </div>
+                </article>
+            `).join("");
+
+            syncResponsiveColumns();
+        }
+
+        function openDetail(id) {
+            const item = CATALOG.find(p => p.id === id);
+            if (!item) return;
+            document.getElementById("modal-img").src = item.img;
+            document.getElementById("modal-img").alt = item.name;
+            document.getElementById("modal-category").textContent = CATEGORY_NAMES[item.category] || item.category;
+            document.getElementById("modal-title").textContent = item.name;
+            document.getElementById("modal-price").textContent = `S/${item.price.toFixed(2)}`;
+            document.getElementById("modal-desc").textContent = item.desc;
+
+            const availBadge = document.getElementById("modal-badge-today");
+            availBadge.textContent = item.today ? "Disponible para entrega hoy" : "Pedido bajo reserva (24 h)";
+
+            modalBackdrop.classList.remove("hidden");
+            productModal.classList.remove("hidden");
+        }
+
+        function closeDetail() {
+            modalBackdrop.classList.add("hidden");
+            productModal.classList.add("hidden");
+        }
+
+        categoryCheckboxes.forEach(cb => {
+            cb.addEventListener("change", () => {
+                if (cb.checked) selectedCategories.add(cb.value);
+                else selectedCategories.delete(cb.value);
+                renderCatalog();
+            });
+        });
+
+        todayToggle.addEventListener("change", () => {
+            onlyToday = todayToggle.checked;
+            renderCatalog();
+        });
+
+        searchInput.addEventListener("input", (e) => {
+            searchTerm = e.target.value.toLowerCase().trim();
+            renderCatalog();
+        });
+
+        sortSelect.addEventListener("change", (e) => {
+            sortMode = e.target.value;
+            renderCatalog();
+        });
+
+        clearFiltersBtn.addEventListener("click", () => {
+            selectedCategories.clear();
+            categoryCheckboxes.forEach(cb => cb.checked = false);
+            onlyToday = false;
+            todayToggle.checked = false;
+            searchTerm = "";
+            searchInput.value = "";
+            renderCatalog();
+        });
+
+        document.querySelectorAll("[data-quick-cat]").forEach(link => {
+            link.addEventListener("click", () => {
+                const cat = link.dataset.quickCat;
+                selectedCategories.clear();
+                selectedCategories.add(cat);
+                categoryCheckboxes.forEach(cb => cb.checked = (cb.value === cat));
+                renderCatalog();
+            });
+        });
+
+        document.querySelectorAll("[data-quick-today]").forEach(link => {
+            link.addEventListener("click", () => {
+                onlyToday = true;
+                todayToggle.checked = true;
+                renderCatalog();
+            });
+        });
+
+        mobileFilterToggle.addEventListener("click", () => {
+            filtersSidebar.classList.toggle("open");
+        });
+
+        closeModalBtn.addEventListener("click", closeDetail);
+        modalBackdrop.addEventListener("click", closeDetail);
+        window.addEventListener("resize", syncResponsiveColumns);
+
+        applyEditorialFavicon();
+        renderCatalog();
+    </script>
 </body>
 </html>
