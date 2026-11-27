@@ -151,11 +151,6 @@
             font-weight: 500;
         }
         .heading-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 0.75rem;
             margin-bottom: 1.6rem;
         }
         .page-heading {
@@ -319,22 +314,20 @@
             position: relative;
             background-color: var(--bg-card);
             border-radius: var(--radius-card);
-            aspect-ratio: 4 / 4.3;
+            aspect-ratio: 4 / 4.4;
             overflow: hidden;
             cursor: pointer;
             margin-bottom: 0.65rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(104, 115, 93, 0.12);
         }
-        .card-media svg.flower-art {
-            width: 78%;
-            height: 78%;
-            transition: transform 0.35s ease;
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
         }
-        .product-card:hover .card-media svg.flower-art {
-            transform: scale(1.06);
+        .product-card:hover .card-media img {
+            transform: scale(1.04);
         }
         .today-tag {
             position: absolute;
@@ -352,11 +345,11 @@
             position: absolute;
             bottom: 8px;
             right: 9px;
-            background: rgba(43, 43, 40, 0.08);
-            color: var(--ink-muted);
+            background: rgba(245, 243, 236, 0.92);
+            color: var(--ink);
             font-size: 0.6rem;
-            font-weight: 600;
-            padding: 0.12rem 0.45rem;
+            font-weight: 700;
+            padding: 0.14rem 0.48rem;
             border-radius: 999px;
         }
 
@@ -410,14 +403,17 @@
         }
 
         .load-more-wrap {
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
             margin-top: 2.2rem;
         }
         .load-more-btn {
             background: transparent;
             border: 1px solid var(--olive);
             color: var(--olive-dark);
-            padding: 0.65rem 1.6rem;
+            padding: 0.65rem 1.5rem;
             border-radius: 999px;
             font-family: inherit;
             font-size: 0.8rem;
@@ -505,14 +501,13 @@
             border-radius: 14px;
             overflow: hidden;
             background: var(--bg-card);
-            height: 240px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            height: 250px;
         }
-        .modal-photo-box svg {
-            width: 72%;
-            height: 72%;
+        .modal-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         .modal-kicker {
             font-size: 0.68rem;
@@ -590,7 +585,7 @@
 
         @media (min-width: 640px) {
             .modal-grid { grid-template-columns: 1fr 1.1fr; }
-            .modal-photo-box { height: 280px; }
+            .modal-photo-box { height: 290px; }
         }
 
         @media (max-width: 860px) {
@@ -648,16 +643,6 @@
 
             <a href="#catalogo" class="center-brand" aria-label="LisFlor Inicio">
                 <div class="brand-top">
-                    <span id="header-logo-slot">
-                        <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="32" cy="32" r="30" fill="#5c6652"/>
-                            <circle cx="32" cy="32" r="26" stroke="#f5f3ec" stroke-opacity="0.35" stroke-width="1"/>
-                            <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="2" fill="none"/>
-                            <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-                            <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-                            <circle cx="32" cy="29" r="2.4" fill="#d9c8a9"/>
-                        </svg>
-                    </span>
                     <span class="brand-wordmark">LisFlor</span>
                 </div>
                 <span class="brand-sub">F L O R E S &nbsp; E T E R N A S</span>
@@ -669,7 +654,7 @@
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" id="search-input" placeholder="Buscar rosa, girasol, tulip&aacute;n, Rapunzel...">
+                    <input type="text" id="search-input" placeholder="Buscar rosa, girasol, tulip&aacute;n...">
                 </div>
             </div>
         </div>
@@ -680,7 +665,7 @@
         <div class="heading-row">
             <div>
                 <h1 class="page-heading">CAT&Aacute;LOGO ETERNO</h1>
-                <p class="page-subtitle">100 modelos tejidos artesanalmente en limpiapipas aterciopelados &middot; Personalizables en color y envoltura.</p>
+                <p class="page-subtitle">100 modelos en limpiapipas aterciopelados &middot; Personalizables en color, envoltura y dedicatoria.</p>
             </div>
         </div>
 
@@ -744,7 +729,8 @@
                 <div id="products-grid" class="products-grid"></div>
 
                 <div id="load-more-wrap" class="load-more-wrap">
-                    <button type="button" id="load-more-btn" class="load-more-btn">Cargar m&aacute;s modelos del cat&aacute;logo</button>
+                    <button type="button" id="load-more-btn" class="load-more-btn">Cargar m&aacute;s modelos</button>
+                    <button type="button" id="show-all-btn" class="load-more-btn">Ver los 100 modelos</button>
                 </div>
             </section>
         </div>
@@ -768,7 +754,9 @@
     <div id="product-modal" class="product-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button id="close-modal" class="modal-close" aria-label="Cerrar">&times;</button>
         <div class="modal-grid">
-            <div id="modal-art-box" class="modal-photo-box"></div>
+            <div class="modal-photo-box">
+                <img id="modal-img" src="" alt="">
+            </div>
             <div class="modal-details">
                 <span id="modal-category" class="modal-kicker"></span>
                 <h3 id="modal-title"></h3>
@@ -810,11 +798,6 @@
                 ctx.quadraticCurveTo(43, 27, 32, 16);
                 ctx.stroke();
 
-                ctx.beginPath();
-                ctx.arc(32, 29, 3.2, 0, Math.PI * 2);
-                ctx.fillStyle = "#d9c8a9";
-                ctx.fill();
-
                 let link = document.querySelector("link[rel~='icon']");
                 if (!link) {
                     link = document.createElement("link");
@@ -826,203 +809,173 @@
             } catch (_) {}
         }
 
-        function createPipeCleanerFlowerSvg(type, c1, c2, wrapColor) {
-            const stem = `<path d="M100 112 L100 185" stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"/>
-                          <path d="M100 155 Q76 142 72 156 Q85 166 100 158" fill="#65a30d"/>
-                          <path d="M100 144 Q124 131 128 145 Q115 155 100 147" fill="#65a30d"/>
-                          <polygon points="68,136 132,136 116,192 84,192" fill="${wrapColor}" opacity="0.88"/>
-                          <path d="M84 152 Q100 162 116 152" stroke="#f5f3ec" stroke-width="2.5" fill="none"/>`;
-
-            if (type === "girasoles") {
-                let petals = "";
-                for (let i = 0; i < 14; i++) {
-                    const angle = i * (360 / 14);
-                    petals += `<ellipse cx="100" cy="54" rx="8" ry="22" fill="${c1}" stroke="${c2}" stroke-width="1.5" transform="rotate(${angle} 100 84)"/>`;
-                }
-                return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    ${stem}${petals}
-                    <circle cx="100" cy="84" r="19" fill="#451a03" stroke="#78350f" stroke-width="3" stroke-dasharray="3 2"/>
-                    <circle cx="100" cy="84" r="11" fill="#713f12"/>
-                </svg>`;
-            }
-
-            if (type === "tulipanes") {
-                return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    ${stem}
-                    <path d="M74 62 C74 96, 126 96, 126 62 L116 74 L100 54 L84 74 Z" fill="${c1}" stroke="${c2}" stroke-width="2"/>
-                    <path d="M82 66 C82 95, 118 95, 118 66 L100 50 Z" fill="${c2}" opacity="0.55"/>
-                </svg>`;
-            }
-
-            if (type === "margaritas") {
-                let petals = "";
-                for (let i = 0; i < 12; i++) {
-                    const angle = i * 30;
-                    petals += `<ellipse cx="100" cy="57" rx="7.5" ry="20" fill="${c1}" stroke="${c2}" stroke-width="1.4" transform="rotate(${angle} 100 84)"/>`;
-                }
-                return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    ${stem}${petals}
-                    <circle cx="100" cy="84" r="13" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
-                </svg>`;
-            }
-
-            if (type === "boxes") {
-                return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="64" y="114" width="72" height="68" rx="8" fill="${wrapColor}"/>
-                    <rect x="60" y="108" width="80" height="12" rx="5" fill="#292524"/>
-                    <circle cx="82" cy="92" r="18" fill="${c1}" stroke="${c2}" stroke-width="2"/>
-                    <circle cx="118" cy="92" r="18" fill="${c1}" stroke="${c2}" stroke-width="2"/>
-                    <circle cx="100" cy="78" r="21" fill="${c2}" stroke="${c1}" stroke-width="2"/>
-                    <circle cx="100" cy="78" r="10" fill="${c1}"/>
-                    <path d="M88 144 L112 144" stroke="#f5f3ec" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>`;
-            }
-
-            if (type === "tematicos") {
-                return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    ${stem}
-                    <circle cx="100" cy="82" r="28" fill="${c1}" stroke="${c2}" stroke-width="3" stroke-dasharray="6 3"/>
-                    <circle cx="100" cy="82" r="18" fill="${c2}"/>
-                    <path d="M100 66 L104 77 L116 77 L106 84 L110 95 L100 88 L90 95 L94 84 L84 77 L96 77 Z" fill="#fef08a"/>
-                </svg>`;
-            }
-
-            // Rosas eternas en limpiapipas (espiral aterciopelada)
-            return `<svg class="flower-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                ${stem}
-                <circle cx="100" cy="82" r="28" fill="${c2}"/>
-                <path d="M100 56 C118 56, 128 70, 124 86 C120 102, 102 108, 86 102 C72 96, 68 78, 78 66 C86 56, 104 56, 112 68 C118 78, 112 92, 100 94 C90 95, 84 86, 88 78 C91 72, 100 71, 104 76"
-                      fill="${c1}" stroke="#fff1f2" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>`;
-        }
+        const PHOTO_POOL = {
+            rosas: [
+                "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80"
+            ],
+            girasoles: [
+                "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80"
+            ],
+            tulipanes: [
+                "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80"
+            ],
+            margaritas: [
+                "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80"
+            ],
+            boxes: [
+                "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80"
+            ],
+            tematicos: [
+                "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80",
+                "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80"
+            ]
+        };
 
         const RAW_MODELS = [
-            // ROSAS ETERNAS (22 modelos)
-            ["Rosas Eternas", "rosas", "Rosa Eterna Solitaria Rojo Pasi\u00f3n", 15, true, "1 rosa tejida en limpiapipas rojo aterciopelado con envoltura coreana y tarjeta.", "#e11d48", "#9f1239", "#d6c7b2"],
-            ["Rosas Eternas", "rosas", "D\u00fao de Rosas Eternas Rojo & Blanco", 28, true, "2 rosas eternas moldeadas a mano con follaje verde en limpiapipas y lazo satinado.", "#f43f5e", "#be123c", "#e7e5e4"],
-            ["Rosas Eternas", "rosas", "Tr\u00edo Rom\u00e1ntico Palo Rosa", 38, true, "3 rosas en tonos palo rosa y crema con papel coreano impermeable.", "#f472b6", "#db2777", "#f3e8ff"],
-            ["Rosas Eternas", "rosas", "Ramo 6 Rosas Rojo Intenso", 58, true, "6 rosas eternas de p\u00e9talos doblados a mano con envoltura negra mate.", "#dc2626", "#7f1d1d", "#292524"],
-            ["Rosas Eternas", "rosas", "Ramo 6 Rosas Azul Rey", 60, true, "6 rosas en limpiapipas azul el\u00e9ctrico con detalles plateados y papel blanco.", "#2563eb", "#1e3a8a", "#e2e8f0"],
-            ["Rosas Eternas", "rosas", "Ramo 7 Rosas Lila Lavanda", 65, false, "7 rosas eternas color lila suave con envoltura transl\u00facida pastel.", "#a855f7", "#6b21a8", "#ede9fe"],
-            ["Rosas Eternas", "rosas", "Ramo 9 Rosas Blanco Marfil", 78, true, "9 rosas eternas blanco puro ideales para aniversario o detalle elegante.", "#f8fafc", "#cbd5e1", "#78716c"],
-            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Cl\u00e1sico Rojo", 95, true, "Docena de rosas eternas en limpiapipas rojo con acabado de lujo y luz LED.", "#e11d48", "#881337", "#1c1917"],
-            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Rosa Beb\u00e9", 95, true, "12 rosas en tono rosado pastel con doble papel coreano rosado y dorado.", "#fb7185", "#e11d48", "#fce7f3"],
-            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Negro G\u00f3tico", 98, false, "12 rosas eternas en limpiapipas negro aterciopelado con cinta borgo\u00f1a.", "#3f3f46", "#18181b", "#7f1d1d"],
-            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Vino Borgo\u00f1a", 98, true, "12 rosas color vino tinto hechas a mano con mariposa dorada decorativa.", "#9f1239", "#4c0519", "#d6d3d1"],
-            ["Rosas Eternas", "rosas", "Ramo 15 Rosas Degradado Atardecer", 115, false, "15 rosas en tonos coral, durazno y rosado con envoltura crema.", "#fb923c", "#e11d48", "#fed7aa"],
-            ["Rosas Eternas", "rosas", "Ramo 15 Rosas Celeste Cielo", 115, true, "15 rosas celestes moldeadas p\u00e9talo por p\u00e9talo con papel blanco perlado.", "#38bdf8", "#0284c7", "#e0f2fe"],
-            ["Rosas Eternas", "rosas", "Ramo 18 Rosas Fucsia Vibrante", 130, true, "18 rosas fucsia en limpiapipas con corona peque\u00f1a y luces LED c\u00e1lidas.", "#ec4899", "#9d174d", "#fbcfe8"],
-            ["Rosas Eternas", "rosas", "Ramo 18 Rosas Amarillo Dorado", 130, false, "18 rosas amarillas eternas simbolizando amistad y alegr\u00eda duradera.", "#facc15", "#ca8a04", "#fef9c3"],
-            ["Rosas Eternas", "rosas", "Ramo 20 Rosas Bicolor Rojo y Negro", 142, true, "20 rosas combinadas en rojo y negro con envoltura estilo buch\u00f3n.", "#dc2626", "#18181b", "#27272a"],
-            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Rojas", 160, true, "24 rosas eternas voluminosas en limpiapipas con cinta personalizada y LED.", "#e11d48", "#881337", "#18181b"],
-            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Rosadas", 160, false, "24 rosas eternas en tonos rosados y crema con mariposas 3D.", "#f472b6", "#be185d", "#fce7f3"],
-            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Azul & Plata", 165, false, "24 rosas en azul marino y celeste con detalles brillantes.", "#1d4ed8", "#1e3a8a", "#cbd5e1"],
-            ["Rosas Eternas", "rosas", "Ramo Coraz\u00f3n 19 Rosas Eternas", 148, true, "Arreglo armado en forma de coraz\u00f3n con 19 rosas de limpiapipas.", "#f43f5e", "#9f1239", "#ffe4e6"],
-            ["Rosas Eternas", "rosas", "Mini Ramo 4 Rosas Pastel", 42, true, "4 rosas eternas en tonos menta, lila, crema y rosa con tarjeta.", "#c084fc", "#7e22ce", "#f3e8ff"],
-            ["Rosas Eternas", "rosas", "Ramo 10 Rosas Verde Esmeralda", 88, false, "10 rosas eternas en limpiapipas verde salvia y esmeralda con papel kraft.", "#10b981", "#065f46", "#d6c7b2"],
+            // 1..22 ROSAS ETERNAS (22)
+            ["Rosas Eternas", "rosas", "Rosa Eterna Solitaria Rojo Pasi\u00f3n", 15, true, "1 rosa tejida en limpiapipas rojo aterciopelado con envoltura coreana y tarjeta."],
+            ["Rosas Eternas", "rosas", "D\u00fao de Rosas Eternas Rojo & Blanco", 28, true, "2 rosas eternas moldeadas a mano con follaje verde en limpiapipas y lazo satinado."],
+            ["Rosas Eternas", "rosas", "Tr\u00edo Rom\u00e1ntico Palo Rosa", 38, true, "3 rosas en tonos palo rosa y crema con papel coreano impermeable."],
+            ["Rosas Eternas", "rosas", "Ramo 6 Rosas Rojo Intenso", 58, true, "6 rosas eternas de p\u00e9talos doblados a mano con envoltura negra mate."],
+            ["Rosas Eternas", "rosas", "Ramo 6 Rosas Azul Rey", 60, true, "6 rosas en limpiapipas azul el\u00e9ctrico con detalles plateados y papel blanco."],
+            ["Rosas Eternas", "rosas", "Ramo 7 Rosas Lila Lavanda", 65, false, "7 rosas eternas color lila suave con envoltura transl\u00facida pastel."],
+            ["Rosas Eternas", "rosas", "Ramo 9 Rosas Blanco Marfil", 78, true, "9 rosas eternas blanco puro ideales para aniversario o detalle elegante."],
+            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Cl\u00e1sico Rojo", 95, true, "Docena de rosas eternas en limpiapipas rojo con acabado de lujo y luz LED."],
+            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Rosa Beb\u00e9", 95, true, "12 rosas en tono rosado pastel con doble papel coreano rosado y dorado."],
+            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Negro Elegante", 98, false, "12 rosas eternas en limpiapipas negro aterciopelado con cinta borgo\u00f1a."],
+            ["Rosas Eternas", "rosas", "Ramo 12 Rosas Vino Borgo\u00f1a", 98, true, "12 rosas color vino tinto hechas a mano con mariposa dorada decorativa."],
+            ["Rosas Eternas", "rosas", "Ramo 15 Rosas Degradado Atardecer", 115, false, "15 rosas en tonos coral, durazno y rosado con envoltura crema."],
+            ["Rosas Eternas", "rosas", "Ramo 15 Rosas Celeste Cielo", 115, true, "15 rosas celestes moldeadas p\u00e9talo por p\u00e9talo con papel blanco perlado."],
+            ["Rosas Eternas", "rosas", "Ramo 18 Rosas Fucsia Vibrante", 130, true, "18 rosas fucsia en limpiapipas con corona peque\u00f1a y luces LED c\u00e1lidas."],
+            ["Rosas Eternas", "rosas", "Ramo 18 Rosas Amarillo Dorado", 130, false, "18 rosas amarillas eternas simbolizando amistad y alegr\u00eda duradera."],
+            ["Rosas Eternas", "rosas", "Ramo 20 Rosas Bicolor Rojo y Negro", 142, true, "20 rosas combinadas en rojo y negro con envoltura estilo buch\u00f3n."],
+            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Rojas", 160, true, "24 rosas eternas voluminosas en limpiapipas con cinta personalizada y LED."],
+            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Rosadas", 160, false, "24 rosas eternas en tonos rosados y crema con mariposas 3D."],
+            ["Rosas Eternas", "rosas", "Ramo Buch\u00f3n 24 Rosas Azul y Plata", 165, false, "24 rosas en azul marino y celeste con detalles brillantes."],
+            ["Rosas Eternas", "rosas", "Ramo Coraz\u00f3n 19 Rosas Eternas", 148, true, "Arreglo armado en forma de coraz\u00f3n con 19 rosas de limpiapipas."],
+            ["Rosas Eternas", "rosas", "Mini Ramo 4 Rosas Pastel", 42, true, "4 rosas eternas en tonos menta, lila, crema y rosa con tarjeta."],
+            ["Rosas Eternas", "rosas", "Ramo 10 Rosas Verde Esmeralda", 88, false, "10 rosas eternas en limpiapipas verde salvia y esmeralda con papel kraft."],
 
-            // GIRASOLES ETERNOS (18 modelos)
-            ["Girasoles Eternos", "girasoles", "Girasol Eterno Individual", 18, true, "1 girasol grande tejido en limpiapipas amarillo con centro marr\u00f3n texturizado.", "#facc15", "#ca8a04", "#d6c7b2"],
-            ["Girasoles Eternos", "girasoles", "Girasol Individual con Abejita", 22, true, "1 girasol eterno acompa\u00f1ado de una mini abejita hecha en limpiapipas.", "#eab308", "#a16207", "#fef3c7"],
-            ["Girasoles Eternos", "girasoles", "D\u00fao de Girasoles Eternos", 34, true, "2 girasoles grandes hechos a mano con envoltura kraft y lazo amarillo.", "#facc15", "#b45309", "#d6c7b2"],
-            ["Girasoles Eternos", "girasoles", "Tr\u00edo de Girasoles Sol Radiante", 48, true, "3 girasoles eternos con hojas verdes articuladas y papel coreano marr\u00f3n.", "#fde047", "#ca8a04", "#78350f"],
-            ["Girasoles Eternos", "girasoles", "Ramo 5 Girasoles Eternos", 68, true, "5 girasoles voluminosos en limpiapipas con luces LED y tarjeta dedicatoria.", "#facc15", "#a16207", "#292524"],
-            ["Girasoles Eternos", "girasoles", "Ramo 6 Girasoles & Margaritas", 78, true, "6 girasoles combinados con peque\u00f1as margaritas blancas de limpiapipas.", "#eab308", "#854d0e", "#f5f5f4"],
-            ["Girasoles Eternos", "girasoles", "Ramo 7 Girasoles de la Suerte", 88, false, "7 girasoles eternos de p\u00e9talos dobles con envoltura verde oliva.", "#facc15", "#ca8a04", "#68735d"],
-            ["Girasoles Eternos", "girasoles", "Ramo 10 Girasoles Eternos", 115, true, "10 girasoles grandes tejidos a mano con abejitas y papel negro elegante.", "#eab308", "#a16207", "#1c1917"],
-            ["Girasoles Eternos", "girasoles", "Ramo 12 Girasoles Buch\u00f3n", 135, false, "Docena de girasoles eternos XL con cinta personalizada y luces LED.", "#facc15", "#b45309", "#422006"],
-            ["Girasoles Eternos", "girasoles", "Girasol & 3 Rosas Rojas", 52, true, "Combinaci\u00f3n de 1 girasol eterno central y 3 rosas rojas de limpiapipas.", "#facc15", "#dc2626", "#292524"],
-            ["Girasoles Eternos", "girasoles", "Girasol & 6 Rosas Rosadas", 76, true, "1 girasol luminoso rodeado de 6 rosas rosadas en limpiapipas.", "#fde047", "#ec4899", "#fce7f3"],
-            ["Girasoles Eternos", "girasoles", "2 Girasoles & 4 Tulipanes", 66, false, "Arreglo mixto de girasoles amarillos y tulipanes crema en limpiapipas.", "#facc15", "#f59e0b", "#fef3c7"],
-            ["Girasoles Eternos", "girasoles", "Girasol Naranja Oto\u00f1al", 24, true, "Girasol en tonos naranja y amarillo quemado con acabado aterciopelado.", "#fb923c", "#c2410c", "#fed7aa"],
-            ["Girasoles Eternos", "girasoles", "Tr\u00edo Girasoles Mini Maceta", 45, true, "3 mini girasoles eternos montados en macetita decorativa tejida.", "#facc15", "#ca8a04", "#92400e"],
-            ["Girasoles Eternos", "girasoles", "Ramo 8 Girasoles & Lavanda", 96, false, "8 girasoles eternos acompa\u00f1ados de espigas de lavanda en limpiapipas.", "#eab308", "#7e22ce", "#ede9fe"],
-            ["Girasoles Eternos", "girasoles", "Girasol XL con Mariposa Dorada", 26, true, "Girasol extra grande de doble capa de p\u00e9talos con mariposa 3D.", "#fde047", "#ca8a04", "#fef08a"],
-            ["Girasoles Eternos", "girasoles", "Ramo 9 Girasoles Primaverales", 105, true, "9 girasoles eternos con envoltura blanca perlada y lazo amarillo.", "#facc15", "#a16207", "#f8fafc"],
-            ["Girasoles Eternos", "girasoles", "Girasol Eterno Especial 21 Sep", 30, true, "Detalle amarillo en limpiapipas con tarjeta tem\u00e1tica de flores amarillas.", "#fde047", "#eab308", "#fef9c3"],
+            // 23..40 GIRASOLES ETERNOS (18)
+            ["Girasoles Eternos", "girasoles", "Girasol Eterno Individual", 18, true, "1 girasol grande tejido en limpiapipas amarillo con centro marr\u00f3n texturizado."],
+            ["Girasoles Eternos", "girasoles", "Girasol Individual con Abejita", 22, true, "1 girasol eterno acompa\u00f1ado de una mini abejita hecha en limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "D\u00fao de Girasoles Eternos", 34, true, "2 girasoles grandes hechos a mano con envoltura kraft y lazo amarillo."],
+            ["Girasoles Eternos", "girasoles", "Tr\u00edo de Girasoles Sol Radiante", 48, true, "3 girasoles eternos con hojas verdes articuladas y papel coreano marr\u00f3n."],
+            ["Girasoles Eternos", "girasoles", "Ramo 5 Girasoles Eternos", 68, true, "5 girasoles voluminosos en limpiapipas con luces LED y tarjeta dedicatoria."],
+            ["Girasoles Eternos", "girasoles", "Ramo 6 Girasoles y Margaritas", 78, true, "6 girasoles combinados con peque\u00f1as margaritas blancas de limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "Ramo 7 Girasoles de la Suerte", 88, false, "7 girasoles eternos de p\u00e9talos dobles con envoltura verde oliva."],
+            ["Girasoles Eternos", "girasoles", "Ramo 10 Girasoles Eternos", 115, true, "10 girasoles grandes tejidos a mano con abejitas y papel negro elegante."],
+            ["Girasoles Eternos", "girasoles", "Ramo 12 Girasoles Buch\u00f3n", 135, false, "Docena de girasoles eternos XL con cinta personalizada y luces LED."],
+            ["Girasoles Eternos", "girasoles", "Girasol y 3 Rosas Rojas", 52, true, "Combinaci\u00f3n de 1 girasol eterno central y 3 rosas rojas de limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "Girasol y 6 Rosas Rosadas", 76, true, "1 girasol luminoso rodeado de 6 rosas rosadas en limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "2 Girasoles y 4 Tulipanes", 66, false, "Arreglo mixto de girasoles amarillos y tulipanes crema en limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "Girasol Naranja Oto\u00f1al", 24, true, "Girasol en tonos naranja y amarillo quemado con acabado aterciopelado."],
+            ["Girasoles Eternos", "girasoles", "Tr\u00edo Girasoles Mini Maceta", 45, true, "3 mini girasoles eternos montados en macetita decorativa tejida."],
+            ["Girasoles Eternos", "girasoles", "Ramo 8 Girasoles y Lavanda", 96, false, "8 girasoles eternos acompa\u00f1ados de espigas de lavanda en limpiapipas."],
+            ["Girasoles Eternos", "girasoles", "Girasol XL con Mariposa Dorada", 26, true, "Girasol extra grande de doble capa de p\u00e9talos con mariposa 3D."],
+            ["Girasoles Eternos", "girasoles", "Ramo 9 Girasoles Primaverales", 105, true, "9 girasoles eternos con envoltura blanca perlada y lazo amarillo."],
+            ["Girasoles Eternos", "girasoles", "Girasol Eterno Especial Primavera", 30, true, "Detalle amarillo en limpiapipas con tarjeta tem\u00e1tica de flores amarillas."],
 
-            // TULIPANES DE FELPA (18 modelos)
-            ["Tulipanes de Felpa", "tulipanes", "Tulip\u00e1n Eterno Individual Pastel", 16, true, "1 tulip\u00e1n moldeado en limpiapipas suave con hoja alargada y envoltura.", "#f472b6", "#db2777", "#fce7f3"],
-            ["Tulipanes de Felpa", "tulipanes", "Tr\u00edo de Tulipanes Rosados", 40, true, "3 tulipanes eternos en tonos rosado claro y fucsia con lazo de organza.", "#fb7185", "#e11d48", "#ffe4e6"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 5 Tulipanes Lila & Crema", 58, true, "5 tulipanes de limpiapipas en combinaci\u00f3n lila lavanda y blanco crema.", "#c084fc", "#9333ea", "#f3e8ff"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 6 Tulipanes Amarillos", 66, true, "6 tulipanes amarillos luminosos hechos a mano con papel coreano blanco.", "#facc15", "#ca8a04", "#fef9c3"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 7 Tulipanes Multicolor", 75, true, "7 tulipanes en tonos pastel variados: rosa, celeste, amarillo, lila y melocot\u00f3n.", "#f472b6", "#38bdf8", "#f5f3ec"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 9 Tulipanes Melocot\u00f3n", 88, false, "9 tulipanes en tonos durazno y salm\u00f3n con envoltura beige minimalista.", "#fb923c", "#ea580c", "#ffedd5"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 10 Tulipanes Rojo Coral", 95, true, "10 tulipanes rojos en limpiapipas con acabado aterciopelado y tarjeta.", "#f43f5e", "#be123c", "#ffe4e6"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 12 Tulipanes Holandeses", 112, true, "Docena de tulipanes eternos en tonos pastel con cinta de raso y luz LED.", "#ec4899", "#a855f7", "#fdf2f8"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 15 Tulipanes Primavera", 132, false, "15 tulipanes de felpa en tonos blanco, amarillo suave y rosa.", "#f9a8d4", "#facc15", "#fefce8"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 6 Tulipanes Celeste & Blanco", 66, true, "6 tulipanes celestes y blancos con envoltura azul pastel.", "#7dd3fc", "#0284c7", "#e0f2fe"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 8 Tulipanes Morado Intenso", 82, false, "8 tulipanes morados hechos en limpiapipas con detalles plateados.", "#9333ea", "#581c87", "#e9d5ff"],
-            ["Tulipanes de Felpa", "tulipanes", "Mini Bouquet 4 Tulipanes Blanco", 48, true, "4 tulipanes blanco marfil con follaje verde oliva y papel kraft.", "#f8fafc", "#94a3b8", "#d6c7b2"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 10 Tulipanes Bicolores", 98, true, "10 tulipanes combinados en amarillo con puntas naranjas.", "#facc15", "#f97316", "#fff7ed"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 18 Tulipanes Gala Pastel", 152, false, "18 tulipanes eternos voluminosos en tonos pastel con envoltura de lujo.", "#f472b6", "#c084fc", "#fae8ff"],
-            ["Tulipanes de Felpa", "tulipanes", "Tulip\u00e1n & Rosa Eterna D\u00fao", 32, true, "Combinaci\u00f3n de 1 tulip\u00e1n pastel y 1 rosa eterna en limpiapipas.", "#fb7185", "#db2777", "#fce7f3"],
-            ["Tulipanes de Felpa", "tulipanes", "Macetita con 3 Tulipanes Eternos", 46, true, "3 tulipanes tejidos en limpiapipas sobre base decorativa de escritorio.", "#f472b6", "#be185d", "#d6c7b2"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 7 Tulipanes Verde Menta", 75, false, "7 tulipanes en tonos menta y blanco crema con estilo bot\u00e1nico.", "#6ee7b7", "#059669", "#d1fae5"],
-            ["Tulipanes de Felpa", "tulipanes", "Ramo 12 Tulipanes Rosa & Dorado", 115, true, "12 tulipanes rosados con papel coreano borde dorado.", "#f472b6", "#eab308", "#fdf2f8"],
+            // 41..58 TULIPANES DE FELPA (18)
+            ["Tulipanes de Felpa", "tulipanes", "Tulip\u00e1n Eterno Individual Pastel", 16, true, "1 tulip\u00e1n moldeado en limpiapipas suave con hoja alargada y envoltura."],
+            ["Tulipanes de Felpa", "tulipanes", "Tr\u00edo de Tulipanes Rosados", 40, true, "3 tulipanes eternos en tonos rosado claro y fucsia con lazo de organza."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 5 Tulipanes Lila y Crema", 58, true, "5 tulipanes de limpiapipas en combinaci\u00f3n lila lavanda y blanco crema."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 6 Tulipanes Amarillos", 66, true, "6 tulipanes amarillos luminosos hechos a mano con papel coreano blanco."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 7 Tulipanes Multicolor", 75, true, "7 tulipanes en tonos pastel variados: rosa, celeste, amarillo, lila y melocot\u00f3n."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 9 Tulipanes Melocot\u00f3n", 88, false, "9 tulipanes en tonos durazno y salm\u00f3n con envoltura beige minimalista."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 10 Tulipanes Rojo Coral", 95, true, "10 tulipanes rojos en limpiapipas con acabado aterciopelado y tarjeta."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 12 Tulipanes Holandeses", 112, true, "Docena de tulipanes eternos en tonos pastel con cinta de raso y luz LED."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 15 Tulipanes Primavera", 132, false, "15 tulipanes de felpa en tonos blanco, amarillo suave y rosa."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 6 Tulipanes Celeste y Blanco", 66, true, "6 tulipanes celestes y blancos con envoltura azul pastel."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 8 Tulipanes Morado Intenso", 82, false, "8 tulipanes morados hechos en limpiapipas con detalles plateados."],
+            ["Tulipanes de Felpa", "tulipanes", "Mini Bouquet 4 Tulipanes Blanco", 48, true, "4 tulipanes blanco marfil con follaje verde oliva y papel kraft."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 10 Tulipanes Bicolores", 98, true, "10 tulipanes combinados en amarillo con puntas naranjas."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 18 Tulipanes Gala Pastel", 152, false, "18 tulipanes eternos voluminosos en tonos pastel con envoltura de lujo."],
+            ["Tulipanes de Felpa", "tulipanes", "Tulip\u00e1n y Rosa Eterna D\u00fao", 32, true, "Combinaci\u00f3n de 1 tulip\u00e1n pastel y 1 rosa eterna en limpiapipas."],
+            ["Tulipanes de Felpa", "tulipanes", "Macetita con 3 Tulipanes Eternos", 46, true, "3 tulipanes tejidos en limpiapipas sobre base decorativa de escritorio."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 7 Tulipanes Verde Menta", 75, false, "7 tulipanes en tonos menta y blanco crema con estilo bot\u00e1nico."],
+            ["Tulipanes de Felpa", "tulipanes", "Ramo 12 Tulipanes Rosa y Dorado", 115, true, "12 tulipanes rosados con papel coreano borde dorado."],
 
-            // MARGARITAS & LIRIOS (16 modelos)
-            ["Margaritas & Lirios", "margaritas", "Margarita Eterna Individual", 16, true, "1 margarita blanca de p\u00e9talos esponjosos y centro amarillo en limpiapipas.", "#ffffff", "#cbd5e1", "#e2e8f0"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 5 Margaritas Silvestres", 52, true, "5 margaritas blancas hechas a mano con envoltura kraft natural.", "#f8fafc", "#94a3b8", "#d6c7b2"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 8 Margaritas de Colores", 76, true, "8 margaritas en tonos blanco, lila, rosado y celeste pastel.", "#f9a8d4", "#a855f7", "#f3e8ff"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 12 Margaritas Jard\u00edn", 102, false, "Docena de margaritas eternas con follaje verde en limpiapipas.", "#ffffff", "#eab308", "#68735d"],
-            ["Margaritas & Lirios", "margaritas", "Lirio Estrella Rosado Individual", 24, true, "1 lirio grande de 6 p\u00e9talos moldeados con pistilos en limpiapipas.", "#f472b6", "#be185d", "#fce7f3"],
-            ["Margaritas & Lirios", "margaritas", "Tr\u00edo de Lirios Blanco & Rosa", 64, true, "3 lirios eternos estilizados con hojas largas y cinta satinada.", "#fbcfe8", "#db2777", "#f8fafc"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 5 Lirios Reales Eternos", 98, false, "5 lirios grandes en tonos blanco, rosa y lila hechos a mano.", "#f9a8d4", "#9333ea", "#ede9fe"],
-            ["Margaritas & Lirios", "margaritas", "Gerbera Eterna Naranja Coral", 22, true, "1 gerbera voluminosa de doble fila de p\u00e9talos en limpiapipas.", "#fb923c", "#ea580c", "#ffedd5"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 6 Gerberas Multicolor", 74, true, "6 gerberas eternas en tonos coral, fucsia, amarillo y blanco.", "#f43f5e", "#facc15", "#fef3c7"],
-            ["Margaritas & Lirios", "margaritas", "Ramo Lavanda Eterna (10 tallos)", 62, true, "10 espigas de lavanda tejidas en limpiapipas morado con aroma suave.", "#a855f7", "#6b21a8", "#d6c7b2"],
-            ["Margaritas & Lirios", "margaritas", "Mix Silvestre Margarita & Lavanda", 78, true, "Combinaci\u00f3n campestre de margaritas blancas y lavanda morada.", "#f8fafc", "#9333ea", "#ede9fe"],
-            ["Margaritas & Lirios", "margaritas", "Mix Bot\u00e1nico 10 Flores Variadas", 108, false, "Surtido artesanal de rosas, tulipanes, margaritas y girasol en limpiapipas.", "#f472b6", "#facc15", "#e8ece0"],
-            ["Margaritas & Lirios", "margaritas", "Ramo Claveles Eternos Pastel (7)", 68, true, "7 claveles esponjosos moldeados en limpiapipas rosa y crema.", "#fda4af", "#e11d48", "#fff1f2"],
-            ["Margaritas & Lirios", "margaritas", "Peon\u00eda Eterna Gigante Individual", 28, true, "1 peon\u00eda voluminosa de m\u00faltiples capas de p\u00e9talos en limpiapipas.", "#f472b6", "#db2777", "#fce7f3"],
-            ["Margaritas & Lirios", "margaritas", "Ramo 5 Peon\u00edas & Eucalipto", 92, false, "5 peon\u00edas eternas rosadas con ramas de eucalipto hechas en limpiapipas.", "#fb7185", "#be123c", "#e8ece0"],
-            ["Margaritas & Lirios", "margaritas", "Bouquet Campestre 14 Flores", 128, false, "Arreglo amplio con margaritas, lirios, tulipanes y follaje eterno.", "#fde047", "#f472b6", "#f5f3ec"],
+            // 59..74 MARGARITAS & LIRIOS (16)
+            ["Margaritas & Lirios", "margaritas", "Margarita Eterna Individual", 16, true, "1 margarita blanca de p\u00e9talos esponjosos y centro amarillo en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 5 Margaritas Silvestres", 52, true, "5 margaritas blancas hechas a mano con envoltura kraft natural."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 8 Margaritas de Colores", 76, true, "8 margaritas en tonos blanco, lila, rosado y celeste pastel."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 12 Margaritas Jard\u00edn", 102, false, "Docena de margaritas eternas con follaje verde en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Lirio Estrella Rosado Individual", 24, true, "1 lirio grande de 6 p\u00e9talos moldeados con pistilos en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Tr\u00edo de Lirios Blanco y Rosa", 64, true, "3 lirios eternos estilizados con hojas largas y cinta satinada."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 5 Lirios Reales Eternos", 98, false, "5 lirios grandes en tonos blanco, rosa y lila hechos a mano."],
+            ["Margaritas & Lirios", "margaritas", "Gerbera Eterna Naranja Coral", 22, true, "1 gerbera voluminosa de doble fila de p\u00e9talos en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 6 Gerberas Multicolor", 74, true, "6 gerberas eternas en tonos coral, fucsia, amarillo y blanco."],
+            ["Margaritas & Lirios", "margaritas", "Ramo Lavanda Eterna (10 tallos)", 62, true, "10 espigas de lavanda tejidas en limpiapipas morado con aroma suave."],
+            ["Margaritas & Lirios", "margaritas", "Mix Silvestre Margarita y Lavanda", 78, true, "Combinaci\u00f3n campestre de margaritas blancas y lavanda morada."],
+            ["Margaritas & Lirios", "margaritas", "Mix Bot\u00e1nico 10 Flores Variadas", 108, false, "Surtido artesanal de rosas, tulipanes, margaritas y girasol en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Ramo Claveles Eternos Pastel (7)", 68, true, "7 claveles esponjosos moldeados en limpiapipas rosa y crema."],
+            ["Margaritas & Lirios", "margaritas", "Peon\u00eda Eterna Gigante Individual", 28, true, "1 peon\u00eda voluminosa de m\u00faltiples capas de p\u00e9talos en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Ramo 5 Peon\u00edas y Eucalipto", 92, false, "5 peon\u00edas eternas rosadas con ramas de eucalipto hechas en limpiapipas."],
+            ["Margaritas & Lirios", "margaritas", "Bouquet Campestre 14 Flores", 128, false, "Arreglo amplio con margaritas, lirios, tulipanes y follaje eterno."],
 
-            // BOXES & CUPULAS LED (14 modelos)
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Cil\u00edndrico 7 Rosas Eternas", 85, true, "Caja cil\u00edndrica r\u00edgida con 7 rosas de limpiapipas y lazo satinado.", "#e11d48", "#9f1239", "#1c1917"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Cil\u00edndrico 12 Rosas & LED", 125, true, "Caja elegante con 12 rosas eternas, luces LED y tarjeta personalizada.", "#f43f5e", "#881337", "#292524"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Coraz\u00f3n 10 Rosas Eternas", 118, true, "Caja en forma de coraz\u00f3n rellena de rosas en limpiapipas rojo y rosa.", "#e11d48", "#f472b6", "#4c0519"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Coraz\u00f3n Rosas & Chocolates", 132, true, "Caja coraz\u00f3n con 8 rosas eternas y espacio para bombones.", "#dc2626", "#991b1b", "#18181b"],
-            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Encantada 1 Rosa LED", 65, true, "C\u00fapula transparente con 1 rosa eterna de limpiapipas y luz LED c\u00e1lida.", "#e11d48", "#be123c", "#451a03"],
-            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Encantada 3 Rosas LED", 82, false, "C\u00fapula decorativa con 3 rosas eternas en tonos pastel y base iluminada.", "#f472b6", "#db2777", "#451a03"],
-            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Girasol Eterno con LED", 68, true, "C\u00fapula con girasol tejido en limpiapipas, abejita y luces LED.", "#facc15", "#ca8a04", "#451a03"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Girasoles & Rosas Eternas", 128, true, "Caja cuadrada con combinaci\u00f3n de girasoles y rosas de limpiapipas.", "#facc15", "#e11d48", "#292524"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Tulipanes Pastel en Caja", 112, false, "Caja blanca minimalista con 9 tulipanes de limpiapipas en tonos suaves.", "#f9a8d4", "#c084fc", "#e7e5e4"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Mini Box 4 Rosas Eternas", 54, true, "Cajita de regalo compacta con 4 rosas eternas y dedicatoria.", "#fb7185", "#e11d48", "#fce7f3"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Azul Rey & Corona Dorada", 138, false, "Caja negra de lujo con 12 rosas azul rey en limpiapipas y mini corona.", "#2563eb", "#1e3a8a", "#18181b"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Canasta Floral Eterna Primavera", 122, false, "Canastita tejida con mix de margaritas, rosas y tulipanes en limpiapipas.", "#f472b6", "#facc15", "#92400e"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box Blanco Marfil & Perlas", 135, true, "Caja elegante con 12 rosas blancas eternas y detalles perlados.", "#f8fafc", "#cbd5e1", "#57534e"],
-            ["Boxes & C\u00fapulas LED", "boxes", "Box de Lujo 20 Rosas Eternas", 165, false, "Presentaci\u00f3n premium de 20 rosas moldeadas a mano con luces LED.", "#be123c", "#881337", "#18181b"],
+            // 75..88 BOXES & CUPULAS LED (14)
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Cil\u00edndrico 7 Rosas Eternas", 85, true, "Caja cil\u00edndrica r\u00edgida con 7 rosas de limpiapipas y lazo satinado."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Cil\u00edndrico 12 Rosas y LED", 125, true, "Caja elegante con 12 rosas eternas, luces LED y tarjeta personalizada."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Coraz\u00f3n 10 Rosas Eternas", 118, true, "Caja en forma de coraz\u00f3n rellena de rosas en limpiapipas rojo y rosa."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Coraz\u00f3n Rosas y Chocolates", 132, true, "Caja coraz\u00f3n con 8 rosas eternas y espacio para bombones."],
+            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Encantada 1 Rosa LED", 65, true, "C\u00fapula transparente con 1 rosa eterna de limpiapipas y luz LED c\u00e1lida."],
+            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Encantada 3 Rosas LED", 82, false, "C\u00fapula decorativa con 3 rosas eternas en tonos pastel y base iluminada."],
+            ["Boxes & C\u00fapulas LED", "boxes", "C\u00fapula Girasol Eterno con LED", 68, true, "C\u00fapula con girasol tejido en limpiapipas, abejita y luces LED."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Girasoles y Rosas Eternas", 128, true, "Caja cuadrada con combinaci\u00f3n de girasoles y rosas de limpiapipas."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Tulipanes Pastel en Caja", 112, false, "Caja blanca minimalista con 9 tulipanes de limpiapipas en tonos suaves."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Mini Box 4 Rosas Eternas", 54, true, "Cajita de regalo compacta con 4 rosas eternas y dedicatoria."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Azul Rey y Corona Dorada", 138, false, "Caja negra de lujo con 12 rosas azul rey en limpiapipas y mini corona."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Canasta Floral Eterna Primavera", 122, false, "Canastita tejida con mix de margaritas, rosas y tulipanes en limpiapipas."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box Blanco Marfil y Perlas", 135, true, "Caja elegante con 12 rosas blancas eternas y detalles perlados."],
+            ["Boxes & C\u00fapulas LED", "boxes", "Box de Lujo 20 Rosas Eternas", 165, false, "Presentaci\u00f3n premium de 20 rosas moldeadas a mano con luces LED."],
 
-            // TEMATICOS & PERSONAJES (12 modelos)
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Rapunzel Lila & Sol Dorado", 88, true, "Flores lilas y amarillas inspiradas en Enredados con envoltura morada y LED.", "#a855f7", "#facc15", "#581c87"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Spider-Man Rojo & Azul", 85, true, "Rosas rojas y azul rey en limpiapipas con detalle tem\u00e1tico de telara\u00f1a.", "#dc2626", "#1d4ed8", "#1e293b"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Stitch Celeste & Hibisco", 92, true, "Flores celestes y rosadas en limpiapipas inspiradas en Stitch.", "#38bdf8", "#f472b6", "#0369a1"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Hello Kitty Rosa & Mo\u00f1o", 86, true, "Rosas blanco crema y rosado pastel con mo\u00f1o rojo tejido en limpiapipas.", "#fbcfe8", "#e11d48", "#fdf2f8"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Kuromi Negro & Lila", 90, false, "Rosas negras y lilas en limpiapipas con detalle tem\u00e1tico estilo Kuromi.", "#3f3f46", "#a855f7", "#18181b"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Batman Negro & Amarillo", 85, false, "Rosas negras aterciopeladas y girasol amarillo con insignia tem\u00e1tica.", "#27272a", "#facc15", "#18181b"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Bella & Bestia (Rosa Encantada)", 78, true, "Rosa roja eterna con detalles dorados y luces LED estilo cuento.", "#e11d48", "#eab308", "#7f1d1d"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Graduaci\u00f3n con Birrete", 72, true, "5 flores eternas a elecci\u00f3n con mini birrete tejido en limpiapipas.", "#facc15", "#1e293b", "#18181b"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Snoopy Blanco & Negro", 84, false, "Flores blancas y detalles negros minimalistas hechos en limpiapipas.", "#f8fafc", "#27272a", "#d6d3d1"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Abejita & Miel (6 Flores)", 76, true, "Girasoles y flores crema con 3 abejitas tejidas en limpiapipas.", "#facc15", "#d97706", "#fef3c7"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Mariposas Monarca & Rosas", 94, true, "8 rosas naranjas y rojas decoradas con mariposas monarca 3D.", "#fb923c", "#dc2626", "#292524"],
-            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Personalizado Tu Color Favorito", 95, true, "Dise\u00f1o a pedido en limpiapipas con los colores y flores que elijas.", "#ec4899", "#8b5cf6", "#f5f3ec"]
+            // 89..100 TEMATICOS & PERSONAJES (12)
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Rapunzel Lila y Sol Dorado", 88, true, "Flores lilas y amarillas inspiradas en Enredados con envoltura morada y LED."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Spider-Man Rojo y Azul", 85, true, "Rosas rojas y azul rey en limpiapipas con detalle tem\u00e1tico de telara\u00f1a."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Stitch Celeste e Hibisco", 92, true, "Flores celestes y rosadas en limpiapipas inspiradas en Stitch."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Hello Kitty Rosa y Mo\u00f1o", 86, true, "Rosas blanco crema y rosado pastel con mo\u00f1o rojo tejido en limpiapipas."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Kuromi Negro y Lila", 90, false, "Rosas negras y lilas en limpiapipas con detalle tem\u00e1tico estilo Kuromi."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Batman Negro y Amarillo", 85, false, "Rosas negras aterciopeladas y girasol amarillo con insignia tem\u00e1tica."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Bella y Bestia (Rosa Encantada)", 78, true, "Rosa roja eterna con detalles dorados y luces LED estilo cuento."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Graduaci\u00f3n con Birrete", 72, true, "5 flores eternas a elecci\u00f3n con mini birrete tejido en limpiapipas."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Snoopy Blanco y Negro", 84, false, "Flores blancas y detalles negros minimalistas hechos en limpiapipas."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Abejita y Miel (6 Flores)", 76, true, "Girasoles y flores crema con 3 abejitas tejidas en limpiapipas."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Mariposas Monarca y Rosas", 94, true, "8 rosas naranjas y rojas decoradas con mariposas monarca 3D."],
+            ["Tem\u00e1ticos & Personajes", "tematicos", "Ramo Personalizado Tu Color Favorito", 95, true, "Dise\u00f1o a pedido en limpiapipas con los colores y flores que elijas."]
         ];
 
-        const CATALOG = RAW_MODELS.map((m, idx) => ({
-            id: idx + 1,
-            code: "#" + String(idx + 1).padStart(3, "0"),
-            categoryLabel: m[0],
-            category: m[1],
-            name: m[2],
-            price: m[3],
-            today: m[4],
-            desc: m[5],
-            c1: m[6],
-            c2: m[7],
-            wrap: m[8]
-        }));
+        const CATALOG = RAW_MODELS.map((m, idx) => {
+            const pool = PHOTO_POOL[m[1]] || PHOTO_POOL.rosas;
+            return {
+                id: idx + 1,
+                code: "#" + String(idx + 1).padStart(3, "0"),
+                categoryLabel: m[0],
+                category: m[1],
+                name: m[2],
+                price: m[3],
+                today: m[4],
+                desc: m[5],
+                img: pool[idx % pool.length]
+            };
+        });
 
         let selectedCategories = new Set();
         let onlyToday = false;
@@ -1041,6 +994,7 @@
         const filtersSidebar = document.getElementById("filters-sidebar");
         const loadMoreWrap = document.getElementById("load-more-wrap");
         const loadMoreBtn = document.getElementById("load-more-btn");
+        const showAllBtn = document.getElementById("show-all-btn");
 
         const modalBackdrop = document.getElementById("modal-backdrop");
         const productModal = document.getElementById("product-modal");
@@ -1074,7 +1028,7 @@
             if (sortMode === "name-asc") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
 
             const shownList = list.slice(0, visibleLimit);
-            resultsCount.textContent = `Mostrando ${shownList.length} de ${list.length} modelos en limpiapipas`;
+            resultsCount.textContent = `Mostrando ${shownList.length} de ${list.length} modelos (Cat\u00e1logo total: ${CATALOG.length})`;
             clearFiltersBtn.classList.toggle("hidden", selectedCategories.size === 0 && !onlyToday && !searchTerm);
             loadMoreWrap.classList.toggle("hidden", shownList.length >= list.length);
 
@@ -1088,7 +1042,7 @@
                 <article class="product-card">
                     <div class="card-media" onclick="openDetail(${item.id})">
                         ${item.today ? `<span class="today-tag">LISTO HOY</span>` : ""}
-                        ${createPipeCleanerFlowerSvg(item.category, item.c1, item.c2, item.wrap)}
+                        <img src="${item.img}" alt="${item.name}" loading="lazy">
                         <span class="code-tag">${item.code}</span>
                     </div>
                     <div class="card-meta-row">
@@ -1109,7 +1063,8 @@
             const item = CATALOG.find(p => p.id === id);
             if (!item) return;
 
-            document.getElementById("modal-art-box").innerHTML = createPipeCleanerFlowerSvg(item.category, item.c1, item.c2, item.wrap);
+            document.getElementById("modal-img").src = item.img;
+            document.getElementById("modal-img").alt = item.name;
             document.getElementById("modal-category").textContent = `${item.categoryLabel} · C\u00f3digo ${item.code}`;
             document.getElementById("modal-title").textContent = item.name;
             document.getElementById("modal-price").textContent = `S/ ${item.price.toFixed(2)}`;
@@ -1119,7 +1074,7 @@
             availBadge.textContent = item.today ? "Disponible para entrega hoy" : "Elaboraci\u00f3n a pedido (24 h)";
 
             const msg = [
-                "Hola LisFlor, quisiera consultar por este modelo de flores de limpiapipas:",
+                "Hola LisFlor, quisiera consultar por este modelo:",
                 `- C\u00f3digo: ${item.code}`,
                 `- Modelo: ${item.name}`,
                 `- Colecci\u00f3n: ${item.categoryLabel}`,
@@ -1140,6 +1095,11 @@
 
         loadMoreBtn.addEventListener("click", () => {
             visibleLimit += 24;
+            renderCatalog();
+        });
+
+        showAllBtn.addEventListener("click", () => {
+            visibleLimit = CATALOG.length;
             renderCatalog();
         });
 
