@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LisFlor | Panel Privado de Cat&aacute;logo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f3ec;
+            --card: #ffffff;
+            --soft: #e8ece0;
+            --olive: #68735d;
+            --olive-dark: #4f5846;
+            --ink: #2b2b28;
+            --muted: #6e6d68;
+            --border: #dfdcd2;
+            --danger: #9f1239;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            padding: 1.5rem 1rem 4rem;
+        }
+        .wrap { max-width: 1120px; margin: 0 auto; }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: var(--olive);
+            color: #f7f6f1;
+            padding: 1rem 1.35rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+        .top-bar h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            line-height: 1.1;
+        }
+        .top-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 0.55rem 1.05rem;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .btn-primary { background: #2f5241; color: #fff; }
+        .btn-light { background: #f5f3ec; color: var(--ink); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid #cfcbbd; color: var(--ink); }
+
+        .panel-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .panel-card h2 {
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
+            color: var(--olive-dark);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+        }
+        label { display: block; font-size: 0.74rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--muted); }
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #cfcbbd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            background: #fcfbf8;
+            color: var(--ink);
+        }
+        textarea { min-height: 70px; resize: vertical; }
+        .check-inline {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1.45rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+        .preview-box {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            background: var(--soft);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.4rem;
+        }
+        .preview-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .items-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1rem;
+        }
+        .item-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.9rem;
+            display: grid;
+            grid-template-columns: 78px 1fr;
+            gap: 0.85rem;
+            align-items: center;
+        }
+        .item-thumb {
+            width: 78px;
+            height: 92px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--soft);
+        }
+        .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .item-code { font-size: 0.7rem; font-weight: 700; color: var(--olive-dark); }
+        .item-name { font-size: 0.9rem; font-weight: 600; margin: 0.1rem 0; }
+        .item-price { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.45rem; }
+        .item-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.74rem; }
+        .status-msg {
+            font-size: 0.82rem;
+            color: var(--olive-dark);
+            font-weight: 600;
+            margin-top: 0.6rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top-bar">
+            <div>
+                <h1>LisFlor &middot; Panel Privado de Edici&oacute;n</h1>
+                <p style="font-size: 0.78rem; opacity: 0.9;">Agrega, edita, elimina modelos y sube fotos de tus flores en limpiapipas</p>
+            </div>
+            <div class="top-actions">
+                <a href="index.html" target="_blank" class="btn btn-light">Ver cat&aacute;logo p&uacute;blico</a>
+                <button type="button" id="export-json-btn" class="btn btn-primary">Exportar JSON</button>
+                <button type="button" id="reset-default-btn" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);">Restaurar 100 base</button>
+            </div>
+        </div>
+
+        <section class="panel-card">
+            <h2 id="form-heading">Agregar nuevo modelo</h2>
+            <form id="model-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <div>
+                        <label for="f-name">Nombre del arreglo</label>
+                        <input type="text" id="f-name" required placeholder="Ej. Ramo 12 Rosas Rojo Limpiapipas">
+                    </div>
+                    <div>
+                        <label for="f-category">Categor&iacute;a</label>
+                        <select id="f-category">
+                            <option value="rosas|Rosas Eternas">Rosas Eternas</option>
+                            <option value="girasoles|Girasoles Eternos">Girasoles Eternos</option>
+                            <option value="tulipanes|Tulipanes de Felpa">Tulipanes de Felpa</option>
+                            <option value="margaritas|Margaritas &amp; Lirios">Margaritas &amp; Lirios</option>
+                            <option value="boxes|Boxes &amp; C&uacute;pulas LED">Boxes &amp; C&uacute;pulas LED</option>
+                            <option value="tematicos|Tem&aacute;ticos &amp; Personajes">Tem&aacute;ticos &amp; Personajes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f-price">Precio (S/)</label>
+                        <input type="number" id="f-price" step="0.5" min="1" required placeholder="45">
+                    </div>
+                    <div>
+                        <label for="f-file">Subir foto desde tu dispositivo</label>
+                        <input type="file" id="f-file" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-top: 0.85rem;">
+                    <div>
+                        <label for="f-img-url">O URL / ruta de imagen</label>
+                        <input type="text" id="f-img-url" placeholder="https://... o img/mi-ramo.jpg">
+                    </div>
+                    <div>
+                        <label>Vista previa</label>
+                        <div class="preview-box"><img id="f-preview" src="" alt="Vista previa"></div>
+                    </div>
+                    <div>
+                        <label class="check-inline">
+                            <input type="checkbox" id="f-today" checked>
+                            <span>Disponible para entrega hoy</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin-top: 0.85rem;">
+                    <label for="f-desc">Descripci&oacute;n del arreglo</label>
+                    <textarea id="f-desc" placeholder="Detalles de limpiapipas, colores, envoltura y tarjeta..."></textarea>
+                </div>
+
+                <div style="margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-primary">Guardar modelo</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Cancelar edici&oacute;n</button>
+                </div>
+                <p id="status-msg" class="status-msg"></p>
+            </form>
+        </section>
+
+        <div class="toolbar">
+            <input type="text" id="admin-search" placeholder="Buscar por c&oacute;digo, nombre o categor&iacute;a..." style="max-width: 340px;">
+            <span id="admin-count" style="font-size: 0.82rem; color: var(--muted);"></span>
+        </div>
+
+        <div id="admin-list" class="items-list"></div>
+    </div>
+
+    <script src="index.html"></script>
+    <script>
+        // Si index.html se carga como documento completo, leemos CATALOG desde localStorage o construimos base limpia
+        const ADMIN_KEY = "lisflor_catalog_v1";
+
+        function loadAdminItems() {
+            try {
+                const raw = localStorage.getItem(ADMIN_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr) && arr.length) return arr;
+                }
+            } catch (_) {}
+            return [];
+        }
+
+        let items = loadAdminItems();
+
+        // Si aun no hay nada en localStorage, extraemos los 100 modelos iniciales pidiendo index.html via fetch
+        async function ensureItemsLoaded() {
+            if (items.length > 0) {
+                renderAdminList();
+                return;
+            }
+            const res = await fetch("index.html");
+            const txt = await res.text();
+            const match = txt.match(/const RAW_MODELS = \[([\s\S]*?)\];/);
+            const poolMatch = txt.match(/const PHOTO_POOL = (\{[\s\S]*?\});/);
+            if (match && poolMatch) {
+                const RAW = Function("return [" + match[1] + "]")();
+                const POOL = Function("return " + poolMatch[1])();
+                items = RAW.map((m, idx) => {
+                    const p = POOL[m[1]] || POOL.rosas;
+                    return {
+                        id: idx + 1,
+                        code: "#" + String(idx + 1).padStart(3, "0"),
+                        categoryLabel: m[0],
+                        category: m[1],
+                        name: m[2],
+                        price: Number(m[3]),
+                        today: Boolean(m[4]),
+                        desc: m[5],
+                        img: p[idx % p.length]
+                    };
+                });
+                saveItems();
+            }
+            renderAdminList();
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem(ADMIN_KEY, JSON.stringify(items));
+                document.getElementById("status-msg").textContent = "Cambios guardados en el navegador (" + items.length + " modelos).";
+            } catch (e) {
+                document.getElementById("status-msg").textContent = "Aviso: la imagen es muy pesada para localStorage; usa Exportar JSON o una imagen m\u00e1s ligera.";
+            }
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const maxSide = 700;
+                        let w = img.width, h = img.height;
+                        if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                        else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", 0.78));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const fId = document.getElementById("edit-id");
+        const fName = document.getElementById("f-name");
+        const fCat = document.getElementById("f-category");
+        const fPrice = document.getElementById("f-price");
+        const fFile = document.getElementById("f-file");
+        const fImgUrl = document.getElementById("f-img-url");
+        const fPreview = document.getElementById("f-preview");
+        const fToday = document.getElementById("f-today");
+        const fDesc = document.getElementById("f-desc");
+        const formHeading = document.getElementById("form-heading");
+        const cancelEditBtn = document.getElementById("cancel-edit-btn");
+
+        fFile.addEventListener("change", async () => {
+            const file = fFile.files && fFile.files[0];
+            if (!file) return;
+            const dataUrl = await compressImageFile(file);
+            fImgUrl.value = dataUrl;
+            fPreview.src = dataUrl;
+        });
+
+        fImgUrl.addEventListener("input", () => {
+            fPreview.src = fImgUrl.value.trim();
+        });
+
+        document.getElementById("model-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const [catKey, catLabel] = fCat.value.split("|");
+            const payload = {
+                name: fName.value.trim(),
+                category: catKey,
+                categoryLabel: catLabel,
+                price: Number(fPrice.value),
+                today: fToday.checked,
+                desc: fDesc.value.trim() || "Arreglo artesanal en limpiapipas hecho a mano.",
+                img: fImgUrl.value.trim() || "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80"
+            };
+
+            if (fId.value) {
+                const idx = items.findIndex(x => String(x.id) === String(fId.value));
+                if (idx !== -1) {
+                    items[idx] = { ...items[idx], ...payload };
+                }
+            } else {
+                const nextNum = items.length + 1;
+                items.unshift({
+                    id: Date.now(),
+                    code: "#" + String(nextNum).padStart(3, "0"),
+                    ...payload
+                });
+            }
+
+            saveItems();
+            resetForm();
+            renderAdminList();
+        });
+
+        function resetForm() {
+            fId.value = "";
+            fName.value = "";
+            fPrice.value = "";
+            fFile.value = "";
+            fImgUrl.value = "";
+            fPreview.src = "";
+            fDesc.value = "";
+            fToday.checked = true;
+            formHeading.textContent = "Agregar nuevo modelo";
+            cancelEditBtn.classList.add("hidden");
+        }
+
+        cancelEditBtn.addEventListener("click", resetForm);
+
+        window.startEdit = function(id) {
+            const item = items.find(x => String(x.id) === String(id));
+            if (!item) return;
+            fId.value = item.id;
+            fName.value = item.name;
+            fCat.value = `${item.category}|${item.categoryLabel}`;
+            fPrice.value = item.price;
+            fImgUrl.value = item.img;
+            fPreview.src = item.img;
+            fToday.checked = Boolean(item.today);
+            fDesc.value = item.desc;
+            formHeading.textContent = `Editando ${item.code} - ${item.name}`;
+            cancelEditBtn.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.deleteItem = function(id) {
+            items = items.filter(x => String(x.id) !== String(id));
+            saveItems();
+            renderAdminList();
+        };
+
+        document.getElementById("export-json-btn").addEventListener("click", () => {
+            const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "catalogo-lisflor.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("reset-default-btn").addEventListener("click", async () => {
+            localStorage.removeItem(ADMIN_KEY);
+            items = [];
+            await ensureItemsLoaded();
+        });
+
+        document.getElementById("admin-search").addEventListener("input", renderAdminList);
+
+        function renderAdminList() {
+            const q = document.getElementById("admin-search").value.toLowerCase().trim();
+            const filtered = items.filter(x =>
+                !q ||
+                x.name.toLowerCase().includes(q) ||
+                x.code.toLowerCase().includes(q) ||
+                x.categoryLabel.toLowerCase().includes(q)
+            );
+            document.getElementById("admin-count").textContent = `Mostrando ${filtered.length} de ${items.length} modelos`;
+            document.getElementById("admin-list").innerHTML = filtered.map(x => `
+                <div class="item-box">
+                    <div class="item-thumb"><img src="${x.img}" alt="${x.name}" loading="lazy"></div>
+                    <div>
+                        <span class="item-code">${x.code} &middot; ${x.categoryLabel}</span>
+                        <h3 class="item-name">${x.name}</h3>
+                        <p class="item-price">S/ ${Number(x.price).toFixed(2)} ${x.today ? "&middot; Listo hoy" : ""}</p>
+                        <div class="item-btns">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="startEdit('${x.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${x.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        ensureItemsLoaded();
+    </script>
+</body>
+</html>
