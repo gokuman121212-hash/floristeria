@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élan Floral | Boutique de Ramos y Arreglos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Élan<span>Floral</span></a>
+            <nav class="nav-links">
+                <a href="#catalogo">Catálogo</a>
+                <a href="#beneficios">Envíos</a>
+            </nav>
+            <button id="cart-btn" class="cart-trigger" aria-label="Abrir carrito">
+                <span>Carrito</span>
+                <span id="cart-count" class="badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="tag">Colección Botánica 2026</span>
+                <h1>Ramos diseñados para momentos inolvidables</h1>
+                <p>Selección fresca del día con entrega programada. Rosas, girasoles, tulipanes, ramos mixtos y cajas de lujo.</p>
+                <a href="#catalogo" class="btn-primary">Explorar Ramos</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80" alt="Ramo floral destacado">
+            </div>
+        </div>
+    </section>
+
+    <main id="catalogo" class="container catalog-section">
+        <div class="catalog-header">
+            <h2>Nuestro Catálogo</h2>
+            <div class="controls">
+                <input type="text" id="search-input" placeholder="Buscar ramo o flor..." aria-label="Buscar ramo">
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="todos">Todos</button>
+                    <button class="filter-btn" data-category="rosas">Rosas</button>
+                    <button class="filter-btn" data-category="girasoles">Girasoles</button>
+                    <button class="filter-btn" data-category="tulipanes">Tulipanes</button>
+                    <button class="filter-btn" data-category="mixtos">Mixtos</button>
+                    <button class="filter-btn" data-category="lujo">Cajas de Lujo</button>
+                </div>
+            </div>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+    </main>
+
+    <section id="beneficios" class="benefits">
+        <div class="container benefits-grid">
+            <div class="benefit-card">
+                <h3>Flores Frescas</h3>
+                <p>Cortadas diariamente para garantizar máxima duración y aroma natural.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Dedicatoria Incluida</h3>
+                <p>Cada ramo incluye una tarjeta impresa con tu mensaje personalizado.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Entrega Segura</h3>
+                <p>Transporte acondicionado para que el arreglo llegue intacto a destino.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Élan Floral Boutique. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="overlay hidden"></div>
+    <aside id="cart-drawer" class="cart-drawer">
+        <div class="drawer-header">
+            <h3>Tu Pedido</h3>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="drawer-footer">
+            <div class="total-row">
+                <span>Total estimado</span>
+                <strong id="cart-total">S/ 0.00</strong>
+            </div>
+            <input type="text" id="dedication-input" class="dedication-input" placeholder="Mensaje para la tarjeta (opcional)">
+            <button id="checkout-btn" class="btn-primary full-width">Confirmar Pedido</button>
+        </div>
+    </aside>
+
+    <div id="toast" class="toast hidden">Producto agregado al carrito</div>
+    <script src="app.js"></script>
+</body>
+</html>
