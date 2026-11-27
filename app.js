@@ -1,13 +1,13 @@
 const PRODUCTS = [
     { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, desc: "Rosas rojas ecuatorianas de tallo largo envueltas en papel coreano mate.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
-    { id: 2, name: "Atardecer de Girasoles", category: "girasoles", price: 95.00, desc: "10 girasoles frescos acompañados de follaje de eucalipto aromático.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
+    { id: 2, name: "Atardecer de Girasoles", category: "girasoles", price: 95.00, desc: "10 girasoles frescos acompaÃ±ados de follaje de eucalipto aromÃ¡tico.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
     { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, desc: "15 tulipanes holandeses en tonos pastel con lazo de seda natural.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
-    { id: 4, name: "Jardín Silvestre Mixto", category: "mixtos", price: 115.00, desc: "Combinación orgánica de astromelias, rosas spray, margaritas y ruscus.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
-    { id: 5, name: "Box Noir Rosas & Ferrero", category: "lujo", price: 190.00, desc: "Caja cilíndrica rígida con 18 rosas seleccionadas y bombones gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
-    { id: 6, name: "Dulzura Rosada", category: "rosas", price: 120.00, desc: "18 rosas rosadas de botón grande con envoltura impermeable translúcida.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
+    { id: 4, name: "JardÃ­n Silvestre Mixto", category: "mixtos", price: 115.00, desc: "CombinaciÃ³n orgÃ¡nica de astromelias, rosas spray, margaritas y ruscus.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
+    { id: 5, name: "Box Noir Rosas & Ferrero", category: "lujo", price: 190.00, desc: "Caja cilÃ­ndrica rÃ­gida con 18 rosas seleccionadas y bombones gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
+    { id: 6, name: "Dulzura Rosada", category: "rosas", price: 120.00, desc: "18 rosas rosadas de botÃ³n grande con envoltura impermeable translÃºcida.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
     { id: 7, name: "Sol Radiante & Flores Blancas", category: "girasoles", price: 110.00, desc: "6 girasoles centrales rodeados de gypsophila y eucalipto.", img: "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80" },
     { id: 8, name: "Tulipanes Amarillos & Blancos", category: "tulipanes", price: 155.00, desc: "Ramo minimalista de 12 tulipanes bicolores ideal para celebraciones.", img: "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80" },
-    { id: 9, name: "Armonía Botánica", category: "mixtos", price: 130.00, desc: "Peonías de temporada, claveles pastel y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
+    { id: 9, name: "ArmonÃ­a BotÃ¡nica", category: "mixtos", price: 130.00, desc: "PeonÃ­as de temporada, claveles pastel y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
     { id: 10, name: "Cofre Real de Rosas Blancas", category: "lujo", price: 210.00, desc: "Arreglo en caja de terciopelo con 24 rosas blancas y tarjeta lacrada.", img: "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80" }
 ];
 
@@ -85,7 +85,7 @@ function saveAndRenderCart() {
     cartTotal.textContent = `S/ ${totalAmount.toFixed(2)}`;
 
     if (cart.length === 0) {
-        cartItemsContainer.innerHTML = `<p style="text-align:center; color:#57534e; margin-top:2rem;">Tu carrito está vacío.</p>`;
+        cartItemsContainer.innerHTML = `<p style="text-align:center; color:#57534e; margin-top:2rem;">Tu carrito estÃ¡ vacÃ­o.</p>`;
         return;
     }
 
@@ -138,9 +138,9 @@ cartOverlay.addEventListener("click", () => toggleCart(false));
 checkoutBtn.addEventListener("click", () => {
     if (cart.length === 0) { showToast("Agrega al menos un ramo primero"); return; }
     const dedication = document.getElementById("dedication-input").value.trim();
-    const summary = cart.map(i => `• ${i.qty}x ${i.name} (S/ ${(i.price * i.qty).toFixed(2)})`).join("\n");
+    const summary = cart.map(i => `â€¢ ${i.qty}x ${i.name} (S/ ${(i.price * i.qty).toFixed(2)})`).join("\n");
     const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0).toFixed(2);
-    alert(`¡Pedido confirmado!\n\nResumen:\n${summary}\n\nTotal: S/ ${total}${dedication ? `\nTarjeta: "${dedication}"` : ""}`);
+    alert(`Â¡Pedido confirmado!\n\nResumen:\n${summary}\n\nTotal: S/ ${total}${dedication ? `\nTarjeta: "${dedication}"` : ""}`);
     cart = [];
     document.getElementById("dedication-input").value = "";
     saveAndRenderCart();
@@ -164,3 +164,45 @@ function syncGridColumns() {
 window.addEventListener("resize", syncGridColumns);
 window.addEventListener("DOMContentLoaded", syncGridColumns);
 setTimeout(syncGridColumns, 150);
+function applyFloralFavicon() {
+    try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 64;
+        canvas.height = 64;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        ctx.beginPath();
+        ctx.arc(32, 32, 30, 0, Math.PI * 2);
+        ctx.fillStyle = "#14532d";
+        ctx.fill();
+
+        const petals = [
+            [32, 19],
+            [45, 32],
+            [32, 45],
+            [19, 32]
+        ];
+        ctx.fillStyle = "#faf8f5";
+        for (const [px, py] of petals) {
+            ctx.beginPath();
+            ctx.arc(px, py, 9, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(32, 32, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fill();
+
+        let link = document.querySelector("link[rel~='icon']");
+        if (!link) {
+            link = document.createElement("link");
+            link.rel = "icon";
+            document.head.appendChild(link);
+        }
+        link.type = "image/png";
+        link.href = canvas.toDataURL("image/png");
+    } catch (_) {}
+}
+applyFloralFavicon();
