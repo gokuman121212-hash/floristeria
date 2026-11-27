@@ -45,25 +45,25 @@ function applyEditorialFavicon() {
 }
 
 const CATALOG = [
-    { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, today: true, desc: "Rosas rojas de tallo largo envueltas en papel botánico mate con cinta natural.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
-    { id: 2, name: "Base Jardín Mix Amarillos", category: "girasoles", price: 125.00, today: true, desc: "Girasoles seleccionados y flores amarillas de estación en presentación orgánica.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
+    { id: 1, name: "Ramo Imperial 24 Rosas Rojas", category: "rosas", price: 145.00, today: true, desc: "Rosas rojas de tallo largo envueltas en papel bot\u00e1nico mate con cinta natural.", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" },
+    { id: 2, name: "Base Jard\u00edn Mix Amarillos", category: "girasoles", price: 125.00, today: true, desc: "Girasoles seleccionados y flores amarillas de estaci\u00f3n en presentaci\u00f3n org\u00e1nica.", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80" },
     { id: 3, name: "Primavera en Tulipanes", category: "tulipanes", price: 160.00, today: false, desc: "Tulipanes holandeses en tonos pastel con acabado artesanal.", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" },
-    { id: 4, name: "Base Jardín Mix Rosados", category: "mixtos", price: 135.00, today: true, desc: "Composición armónica de rosas spray, astromelias y follaje fresco.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
-    { id: 5, name: "Box Noir Rosas & Bombones", category: "lujo", price: 195.00, today: true, desc: "Caja cilíndrica rígida con rosas seleccionadas y detalle gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
+    { id: 4, name: "Base Jard\u00edn Mix Rosados", category: "mixtos", price: 135.00, today: true, desc: "Composici\u00f3n arm\u00f3nica de rosas spray, astromelias y follaje fresco.", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80" },
+    { id: 5, name: "Box Noir Rosas & Bombones", category: "lujo", price: 195.00, today: true, desc: "Caja cil\u00edndrica r\u00edgida con rosas seleccionadas y detalle gourmet.", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=700&q=80" },
     { id: 6, name: "Bouquet de Novia Marfil", category: "novia", price: 220.00, today: false, desc: "Bouquet delicado en tonos blanco marfil y verde eucalipto para ceremonia.", img: "https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=700&q=80" },
-    { id: 7, name: "Dulzura Rosada", category: "rosas", price: 120.00, today: true, desc: "18 rosas rosadas de botón grande con presentación minimalista.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
+    { id: 7, name: "Dulzura Rosada", category: "rosas", price: 120.00, today: true, desc: "18 rosas rosadas de bot\u00f3n grande con presentaci\u00f3n minimalista.", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=700&q=80" },
     { id: 8, name: "Sol Radiante & Eucalipto", category: "girasoles", price: 110.00, today: true, desc: "Girasoles luminosos rodeados de flores blancas silvestres.", img: "https://images.unsplash.com/photo-1551893665-f843f600794e?auto=format&fit=crop&w=700&q=80" },
     { id: 9, name: "Tulipanes Bicolores", category: "tulipanes", price: 155.00, today: false, desc: "Ramo estilizado de tulipanes amarillos y blancos de corte fresco.", img: "https://images.unsplash.com/photo-1588908933351-eeb8cd4c4521?auto=format&fit=crop&w=700&q=80" },
-    { id: 10, name: "Armonía Botánica Pastel", category: "mixtos", price: 140.00, today: true, desc: "Peonías de temporada, claveles suaves y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
-    { id: 11, name: "Cofre Terciopelo Blanco", category: "lujo", price: 210.00, today: true, desc: "Caja de presentación de lujo con 24 rosas blancas seleccionadas.", img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" },
-    { id: 12, name: "Bouquet Novia Silvestre", category: "novia", price: 205.00, today: false, desc: "Ramo nupcial orgánico con rosas jardín y lazo de lino natural.", img: "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80" }
+    { id: 10, name: "Armon\u00eda Bot\u00e1nica Pastel", category: "mixtos", price: 140.00, today: true, desc: "Peon\u00edas de temporada, claveles suaves y follaje plateado.", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" },
+    { id: 11, name: "Cofre Terciopelo Blanco", category: "lujo", price: 210.00, today: true, desc: "Caja de presentaci\u00f3n de lujo con 24 rosas blancas seleccionadas.", img: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" },
+    { id: 12, name: "Bouquet Novia Silvestre", category: "novia", price: 205.00, today: false, desc: "Ramo nupcial org\u00e1nico con rosas jard\u00edn y lazo de lino natural.", img: "https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?auto=format&fit=crop&w=700&q=80" }
 ];
 
 const CATEGORY_NAMES = {
-    rosas: "Rosas Clásicas",
+    rosas: "Rosas Cl\u00e1sicas",
     girasoles: "Girasoles",
     tulipanes: "Tulipanes",
-    mixtos: "Jardín & Mixtos",
+    mixtos: "Jard\u00edn & Mixtos",
     lujo: "Boxes & Cajas de Lujo",
     novia: "Bouquet de Novia"
 };
@@ -125,7 +125,7 @@ function renderCatalog() {
     grid.innerHTML = list.map(item => `
         <article class="product-card">
             <div class="card-media" onclick="openDetail(${item.id})">
-                ${item.today ? `<span class="today-tag">ENVÍO HOY</span>` : ""}
+                ${item.today ? `<span class="today-tag">ENV\u00cdO HOY</span>` : ""}
                 <img src="${item.img}" alt="${item.name}" loading="lazy">
             </div>
             <div class="card-meta-row">

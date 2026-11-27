@@ -5,26 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="shortcut icon" href="favicon.svg">
-    <title>LisFlor | Florería &amp; Catálogo Botánico</title>
+    <title>LisFlor | Florer&iacute;a &amp; Cat&aacute;logo Bot&aacute;nico</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Barra superior verde oliva -->
     <div class="announcement-bar">
         <div class="container announcement-inner">
-            <span>ENTREGAS PROGRAMADAS · DISEÑOS FLORALES EXCLUSIVOS</span>
-            <span class="city-badge">CATÁLOGO OFICIAL · S/ PEN</span>
+            <span>ENTREGAS PROGRAMADAS &middot; DISE&Ntilde;OS FLORALES EXCLUSIVOS</span>
+            <span class="city-badge">CAT&Aacute;LOGO OFICIAL &middot; S/ PEN</span>
         </div>
     </div>
 
-    <!-- Header editorial con logo centrado -->
     <header class="editorial-header">
         <div class="container header-grid">
-            <nav class="nav-left" aria-label="Navegación principal">
-                <a href="#catalogo" class="active-link">CATÁLOGO</a>
+            <nav class="nav-left" aria-label="Navegaci&oacute;n principal">
+                <a href="#catalogo" class="active-link">CAT&Aacute;LOGO</a>
                 <a href="#catalogo" data-quick-today="true">DISPONIBLES HOY</a>
                 <a href="#catalogo" data-quick-cat="novia">NOVIA</a>
                 <a href="#nosotros">NOSOTROS</a>
@@ -35,7 +33,7 @@
                     <span id="header-logo-slot"></span>
                     <span class="brand-wordmark">LisFlor</span>
                 </div>
-                <span class="brand-sub">F L O R E R Í A</span>
+                <span class="brand-sub">F L O R E R &Iacute; A</span>
             </a>
 
             <div class="nav-right">
@@ -51,16 +49,14 @@
     </header>
 
     <main id="catalogo" class="container shop-container">
-        <div class="breadcrumb">Inicio / <span>Catálogo</span></div>
-        <h1 class="page-heading">CATÁLOGO</h1>
+        <div class="breadcrumb">Inicio / <span>Cat&aacute;logo</span></div>
+        <h1 class="page-heading">CAT&Aacute;LOGO</h1>
 
-        <!-- Boton filtros en movil -->
         <button type="button" id="mobile-filter-toggle" class="mobile-filter-btn">
-            Filtrar por categoría y disponibilidad
+            Filtrar por categor&iacute;a y disponibilidad
         </button>
 
         <div class="shop-layout">
-            <!-- Barra lateral de filtros estilo editorial -->
             <aside id="filters-sidebar" class="sidebar">
                 <div class="filter-group">
                     <label class="toggle-row" for="today-only-toggle">
@@ -75,7 +71,7 @@
                     <div class="checkbox-list" id="category-checkboxes">
                         <label class="check-item">
                             <input type="checkbox" value="rosas">
-                            <span>ROSAS CLÁSICAS</span>
+                            <span>ROSAS CL&Aacute;SICAS</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" value="girasoles">
@@ -87,7 +83,7 @@
                         </label>
                         <label class="check-item">
                             <input type="checkbox" value="mixtos">
-                            <span>JARDÍN &amp; MIXTOS</span>
+                            <span>JARD&Iacute;N &amp; MIXTOS</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" value="lujo">
@@ -102,15 +98,14 @@
                 </div>
             </aside>
 
-            <!-- Columna de resultados -->
             <section class="catalog-content">
                 <div class="toolbar-row">
                     <p id="results-count" class="results-text">Mostrando 12 de 12 resultados</p>
-                    <select id="sort-select" class="editorial-select" aria-label="Ordenar catálogo">
+                    <select id="sort-select" class="editorial-select" aria-label="Ordenar cat&aacute;logo">
                         <option value="featured">Orden predeterminado</option>
                         <option value="price-asc">Precio: menor a mayor</option>
                         <option value="price-desc">Precio: mayor a menor</option>
-                        <option value="name-asc">Alfabético: A - Z</option>
+                        <option value="name-asc">Alfab&eacute;tico: A - Z</option>
                     </select>
                 </div>
 
@@ -122,19 +117,18 @@
     <section id="nosotros" class="editorial-about">
         <div class="container about-inner">
             <h2>Arte floral con esencia natural</h2>
-            <p>En <strong>LisFlor Florería</strong> cada composición se diseña artesanalmente con flores frescas seleccionadas del día, cuidando la armonía de color, textura y presentación.</p>
+            <p>En <strong>LisFlor Florer&iacute;a</strong> cada composici&oacute;n se dise&ntilde;a artesanalmente con flores frescas seleccionadas del d&iacute;a, cuidando la armon&iacute;a de color, textura y presentaci&oacute;n.</p>
         </div>
     </section>
 
     <footer class="editorial-footer">
         <div class="container footer-inner">
             <span id="footer-logo-slot"></span>
-            <p class="footer-title">LisFlor · Florería</p>
-            <p class="footer-copy">Catálogo digital de referencia · Todos los derechos reservados.</p>
+            <p class="footer-title">LisFlor &middot; Florer&iacute;a</p>
+            <p class="footer-copy">Cat&aacute;logo digital de referencia &middot; Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <!-- Modal minimalista de detalle -->
     <div id="modal-backdrop" class="modal-backdrop hidden"></div>
     <div id="product-modal" class="product-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button id="close-modal" class="modal-close" aria-label="Cerrar">&times;</button>

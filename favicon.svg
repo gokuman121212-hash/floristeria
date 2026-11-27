@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <circle cx="32" cy="32" r="30" fill="#5c6652"/>
   <circle cx="32" cy="32" r="26" stroke="#f5f3ec" stroke-opacity="0.35" stroke-width="1"/>
-  <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="1.8" fill="none"/>
-  <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-  <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-  <circle cx="32" cy="29" r="2.2" fill="#d9c8a9"/>
+  <path d="M32 16C25.5 21 23 27.5 25.5 34.5C27.5 40 32 44.5 32 47.5C32 44.5 36.5 40 38.5 34.5C41 27.5 38.5 21 32 16Z" stroke="#f5f3ec" stroke-width="2" fill="none"/>
+  <path d="M23 26C19.5 29.5 19.5 35.5 23.5 39.5C26.5 42.5 30.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M41 26C44.5 29.5 44.5 35.5 40.5 39.5C37.5 42.5 33.5 44 32 46.5" stroke="#f5f3ec" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <circle cx="32" cy="29" r="2.4" fill="#d9c8a9"/>
 </svg>
