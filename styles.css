@@ -117,3 +117,6 @@ h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
 .total-row { display: flex; justify-content: space-between; font-size: 1.1rem; margin-bottom: 0.8rem; }
 .dedication-input { width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.8rem; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 0.75rem 1.5rem; border-radius: 999px; font-size: 0.9rem; z-index: 70; }
+.logo { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 1.55rem; font-weight: 700; text-decoration: none; color: var(--text); }
+.logo-mark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo span em { color: var(--primary); font-style: italic; }
